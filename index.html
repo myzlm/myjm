@@ -3,1391 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>代码之下</title>
-<link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/game.css">
+<title>藏卷 · Beneath the Code</title>
+<meta name="description" content="两卷：代码之下、OJ 运营模拟器·墨韵。入口在此，门在别处。">
+<link rel="stylesheet" href="portal.css">
 </head>
 <body>
-<!--
-  ============================================================
-  第 0 层 · 地 球
-  ------------------------------------------------------------
-  这一层没有源码——你现在读到的，是它下面那四层。
-  灯开着。桌上有杯水，杯壁上结了水汽。
-  屏幕亮着，屏幕上有一间店。
 
-  你不在这一页里。你在看这一页的地方。
-  ============================================================
--->
-<!--
-  ============================================================
-  build 0.9.36 · 记忆殿 / 前端外壳
-  ------------------------------------------------------------
-  这一页上面的一切都是渲染出来的：柜台、灯、人、门。
-  真正的东西不在这一页里，在 /var/records（挂载进来的，见 mount.conf）。
+<div class="page">
 
-  别删下面这段备注。上一层的人会看。
-  也别给客人看 inspector —— 0.9.36 已经把面板关掉了。
-  （关掉了也会被点开。0.9.34 就出过一次。）
+  <header class="hero">
+    <div class="seal" aria-hidden="true">藏</div>
+    <div class="hero-main">
+      <h1 class="title">藏卷</h1>
+      <p class="latin">BENEATH&nbsp;THE&nbsp;CODE</p>
+      <p class="lede">两卷。一卷在这里，一卷在隔壁。<br>
+        纸是薄的，底下的东西不薄。读之前，先看各自那一行「不宜」。</p>
+    </div>
+    <div class="hero-side" aria-hidden="true">不 宜 者 慎 入</div>
+  </header>
 
-  TODO(艾): 把「离开」这一项加回去。已经第 12 次了。
-  delete this.line
-  ============================================================
--->
-<div id="app">
+  <nav class="filters" id="filters" aria-label="筛选">
+    <button class="f on" data-f="all" type="button">全 部<i data-c="all">3</i></button>
+    <button class="f" data-f="惊悚" type="button">惊 悚<i data-c="惊悚"></i></button>
+    <button class="f" data-f="经营" type="button">经 营<i data-c="经营"></i></button>
+  </nav>
 
-  <!-- ============ 0. 邮件 ============ -->
-  <section class="screen" id="screen-mail" data-screen="mail">
-    <div class="mailapp">
-      <div class="mailapp-titlebar">
-        <span class="mailapp-icon">✉</span>
-        <span class="mailapp-title">收件箱 - Outlook Express</span>
-        <span class="wb-btns"><i>_</i><i>□</i><i class="x">×</i></span>
-      </div>
-      <div class="mailapp-menu">
-        <span>文件</span><span>编辑</span><span>查看</span><span>工具</span><span>邮件</span><span>帮助</span>
-      </div>
-      <div class="mailapp-toolbar">
-        <button class="tb">撰写</button><button class="tb">回复</button><button class="tb">转发</button>
-        <button class="tb">删除</button><button class="tb tb-ghost">发送/接收</button>
-      </div>
-      <div class="mailapp-body">
-        <aside class="mail-folders">
-          <div class="folder-head">文件夹</div>
-          <div class="folder active">▣ 收件箱 <b>(1)</b></div>
-          <div class="folder">▢ 发件箱</div>
-          <div class="folder">▢ 已发送邮件</div>
-          <div class="folder">▢ 已删除邮件</div>
-          <div class="folder" id="mf-draft">▢ 草稿 <b>(1)</b></div>
-          <div class="folder-gap"></div>
-          <div class="folder-head">联系人</div>
-          <div class="folder">▢ ？</div>
-        </aside>
-        <div class="mail-list">
-          <div class="mlist-head">
-            <span class="col-from">发件人</span><span class="col-sub">主题</span><span class="col-date">日期</span>
+  <nav class="crumb" id="crumb" hidden>
+    <a href="./">藏卷</a><span>/</span><b id="crumb-t"></b>
+  </nav>
+
+  <main class="rolls" id="rolls">
+
+    <!-- ================= 壹 ================= -->
+    <article class="roll" data-id="beneath" data-tags="叙事 惊悚 元叙事" data-alias="code beneaththecode 代码之下 记忆殿 打印店">
+      <div class="roll-no">壹</div>
+      <div class="roll-body">
+        <h2>代码之下</h2>
+        <p class="latin">BENEATH THE CODE</p>
+        <p class="hook">店在屏幕里，你在店外。</p>
+        <p class="brief">一间开到天亮的街边店。打印、复印、修电脑、替人记事。柜台底下压着一本旧册子，显示器上开着不该开的窗口。你替人守着这间店，也替人删掉不该留下的东西。</p>
+        <ul class="tags"><li>叙事</li><li>心理惊悚</li><li>元叙事</li></ul>
+        <p class="warnline"><b>忌</b><span>幽闭 · 自我指涉 · 含死亡与失踪意象（无血腥、无跳吓）</span></p>
+
+        <div class="more">
+          <div class="m-grid">
+            <section class="m-sec">
+              <h3>其 境</h3>
+              <p>二〇〇〇年代的街边店。卷帘门、日光灯、柜台、一杯结着水汽的水。所有画面都发生在一台旧机器里——而你看这台机器的地方，在机器外面。</p>
+            </section>
+            <section class="m-sec">
+              <h3>其 法</h3>
+              <p>八章正篇，十余条旁支。翻卷宗、接电话、替客人做活、在当班时看人。你不选的、回头的、跳过的、走神的，都会被记下来，改变旁白对你说话的方式。</p>
+              <p>没有失败结算，只有你被看清的程度。</p>
+              <p class="m-side">卷内另附《墨韵 · 科技卷轴》—— 真名在那里才有用。</p>
+            </section>
           </div>
-          <div class="mlist-row unread" id="mail-row">
-            <span class="col-from">？？？</span>
-            <span class="col-sub">您的《代码之下》已发布</span>
-            <span class="col-date">11-12</span>
+
+          <section class="m-sec m-warn">
+            <h3>其 忌</h3>
+            <ul>
+              <li>持续的低声压与幽闭感，几乎没有「安全屋」</li>
+              <li>自我指涉：会反复提醒你正在被看着</li>
+              <li>含死亡、失踪、自杀意象（提及，不作画面呈现）</li>
+              <li>无血腥、无跳吓、无高分贝音效</li>
+            </ul>
+            <p class="notfor"><b>不宜</b>未成年人不建议。情绪低落期、幽闭敏感、容易被「被观察」感困扰的人请避开。深夜独处、戴耳机全屏，会更难受。</p>
+          </section>
+
+          <dl class="m-meta">
+            <div><dt>章 數</dt><dd>八章 · 十余旁支</dd></div>
+            <div><dt>時 長</dt><dd>100–160 分钟</dd></div>
+            <div><dt>操 作</dt><dd>键盘 / 鼠标</dd></div>
+            <div><dt>年 齡</dt><dd>16+</dd></div>
+          </dl>
+        </div>
+
+        <div class="acts">
+          <a class="enter" href="https://myzlm.github.io/BeneathTheCode/">入 卷</a>
+          <button class="expand" data-open="beneath" type="button">展 卷</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= 貳 ================= -->
+    <article class="roll" data-id="oj" data-tags="经营 惊悚 数值 恐怖" data-alias="judge oj 模拟器 oj运营模拟器 墨韵 站长">
+      <div class="roll-no">貳</div>
+      <div class="roll-body">
+        <h2>OJ 运营模拟器 <span class="sub">墨 韵</span></h2>
+        <p class="latin">THE JUDGE</p>
+        <p class="hook">一间评测站，十个员工，和一位不肯走的客人。</p>
+        <p class="brief">二〇一三年，你接手一间快要关停的在线评测站。买机器、招人、出题、办赛、算税、还贷——把这个月的账撑过去，再撑下一个月。</p>
+        <ul class="tags"><li>经营</li><li>中式恐怖</li><li>可存档</li></ul>
+        <p class="warnline"><b>忌</b><span>跳吓 · 模拟蓝屏与全屏锁定 · 丧葬意象 · 语音播报</span></p>
+
+        <div class="more">
+          <div class="m-grid">
+            <section class="m-sec">
+              <h3>其 境</h3>
+              <p>学校机房改的评测站。铁皮柜、旧风扇、凌晨三点还亮着的显示器。账面之外另有一本账，记的不是钱。</p>
+            </section>
+            <section class="m-sec">
+              <h3>其 法</h3>
+              <p>服务器、人才、功能、赛事、银行、税务、网校、合作，八条线并行；每月结算，行动力换算成产出。撑不住可以借，借了要还。</p>
+              <p>切到「中式恐怖」后，会多出阴气、阴德、纸钱三套数值。</p>
+            </section>
           </div>
-        </div>
-        <div class="mail-read">
-          <div class="read-head">
-            <div class="read-line"><label>发件人：</label><span class="suspect" id="mail-from">？</span></div>
-            <div class="read-line"><label>收件人：</label><span id="mail-to">你</span></div>
-            <div class="read-line"><label>主题：</label><span class="read-subject">您预购的游戏《代码之下》现在已经发布</span></div>
-          </div>
-          <hr class="read-hr">
-          <div class="read-body" id="read-body">
-            <p>您好。</p>
-            <p>您预购的游戏《<b>代码之下</b>》已经发布。请点击下方链接下载：</p>
-            <p class="dl-link-line"><a href="#" id="download-link" class="fake-link">game</a></p>
-            <p>下载完解压，运行 install.exe。不要用兼容模式。</p>
-            <p class="read-dim">访问口令：<b class="mail-pw">00110110</b>　（八位。输三遍不对会锁一会儿。）</p>
-            <p>如有问题，请回复本邮件。</p>
-            <p class="read-dim">（本邮箱不接收回复。）</p>
-            <p class="read-dim">— 发行组</p>
-            <p class="read-dim read-warn">（发件人一栏是空的。点一下，没有下拉，也没有提示。光标停在那儿的时候，一切正常。）</p>
-          </div>
-        </div>
-      </div>
-      <div class="mailapp-status"><span>1 封未读邮件</span><span>连接：已断开</span></div>
-    </div>
-  </section>
 
-  <!-- ============ 1. 下载页 ============ -->
-  <section class="screen" id="screen-download" data-screen="download">
-    <div class="dl-page">
-      <div class="dl-topbar">
-        <span class="dl-logo">◤ PATCHTOWER</span>
-        <span class="dl-nav">首页　游戏库　论坛　<span class="dl-dead">登录</span></span>
-      </div>
-      <div class="dl-wrap">
-        <div class="dl-cover">
-          <div class="dl-cover-inner">
-            <div class="dl-cover-title">代码<br>之下</div>
-            <div class="dl-cover-sub">UNDER THE CODE</div>
-            <div class="dl-cover-tag">v1.0.0 · 独立 · 叙事 · 单人</div>
-          </div>
-          <div class="dl-cover-glitch" aria-hidden="true"></div>
-        </div>
-        <div class="dl-info">
-          <h1>《代码之下》</h1>
-          <div class="dl-meta">
-            <span>发行日期：<b>今天</b></span>
-            <span>文件大小：<b>3.61 GB</b></span>
-            <span>版本：<b>1.0.0 (build 36)</b></span>
-          </div>
-          <p class="dl-desc">
-            一款关于记忆、归档与"被记录"的叙事解谜游戏。<br>
-            你的每一个选择都会被写下来。<br>
-            <span class="dl-dim">本作不提供存档。也不需要。</span>
-          </p>
-          <div class="dl-actions" id="dl-actions">
-            <button class="btn-dl" id="btn-dl">下载</button>
-            <button class="btn-dl btn-dl-ghost" id="btn-dl-mirror">备用镜像</button>
-          </div>
-          <div class="dl-progress" id="dl-progress">
-            <div class="dlp-row"><span id="dlp-name">代码之下_v1.0.0.zip</span><span id="dlp-pct">0%</span></div>
-            <div class="dlp-bar"><div class="dlp-fill" id="dlp-fill"></div></div>
-            <div class="dlp-row dlp-small"><span id="dlp-speed">— 等待中 —</span><span id="dlp-eta"></span></div>
-          </div>
-          <div class="dl-run" id="dl-run">
-            <button class="btn-run" id="btn-run">安装并运行</button>
-            <span class="dl-run-hint">游戏将请求管理员权限</span>
-          </div>
-        </div>
-      </div>
-      <div class="dl-footer">PATCHTOWER © 1998—2026　|　本页由第三方镜像提供，与发行方无关</div>
-    </div>
-  </section>
+          <section class="m-sec m-warn">
+            <h3>其 忌</h3>
+            <ul>
+              <li>突然出现的画面与音效（跳吓），不可关闭</li>
+              <li>模拟蓝屏、全屏锁定、「无法退出」</li>
+              <li>纸钱、丧葬、鬼来电、午夜打印等意象</li>
+              <li>语音播报（Web Speech，音量随系统走）</li>
+              <li>恐怖模式含闪烁画面</li>
+            </ul>
+            <p class="notfor"><b>不宜</b>心脏不适者、光敏性癫痫患者请勿开启恐怖模式。不建议深夜独处、戴耳机全屏游玩。恐怖模式需在设置里主动切换，默认关闭。</p>
+          </section>
 
-  <!-- ============ 1b. 序章 · 登录地球online ============ -->
-  <section class="screen" id="screen-login" data-screen="login">
-    <div class="lg-page">
-      <div class="lg-grid"></div>
-      <div class="lg-box">
-        <div class="lg-top">
-          <span class="lg-brand">地球online</span>
-          <span class="lg-ver">v0.1.0 (build 37)</span>
-        </div>
-        <div class="lg-sub">EARTH ONLINE · 记忆殿节点</div>
-        <form id="lg-form" autocomplete="off">
-          <div class="lg-row"><label>服务器</label><span class="lg-ro">记忆殿-01　<b>延迟 —　在线 1</b></span></div>
-          <div class="lg-row"><label>账号</label><span class="lg-ro">访客 036　<b>（未登记）</b></span></div>
-          <div class="lg-row"><label>口令</label>
-            <input type="text" id="lg-pass" placeholder="八位。邮件里有。" maxlength="24" autocomplete="off">
-          </div>
-          <div class="lg-err" id="lg-err"></div>
-          <div class="lg-btns">
-            <button type="submit" class="lg-btn" id="lg-btn">登 录</button>
-            <button type="button" class="lg-btn ghost" id="lg-guest">访客通道</button>
-          </div>
-        </form>
-        <div class="lg-status" id="lg-status">就绪。</div>
-        <div class="lg-foot">
-          <span id="lg-hint">忘记口令？</span>
-          <span>本节点不提供注册</span>
-        </div>
-        <div class="lg-loading" id="lg-loading">
-          <div class="lgl-line" id="lgl-line">正在连接……</div>
-          <div class="lgl-bar"><div class="lgl-fill" id="lgl-fill"></div></div>
-          <div class="lgl-pct" id="lgl-pct">0%</div>
-          <div class="lgl-incense"><i></i><i></i><i></i></div>
-        </div>
-      </div>
-      <div class="lg-copy">你确定这是你第一次登录吗？</div>
-    </div>
-  </section>
-
-  <!-- ============ 2. 记忆殿 ============ -->
-  <section class="screen" id="screen-hall" data-screen="hall">
-    <div class="hall">
-      <canvas id="code-rain" class="code-rain"></canvas>
-      <div class="hall-glow" id="hall-glow"></div>
-      <div class="hall-black" id="hall-black" title="一块黑"></div>
-      <div class="hall-inner">
-        <h1 class="hall-title" id="hall-title" data-text="代码之下">代码之下</h1>
-        <div class="hall-sub">UNDER&nbsp;THE&nbsp;CODE</div>
-        <div class="hall-letter">
-          <p class="hall-line" id="hall-line1">欢迎来到记忆殿。</p>
-          <p class="hall-line" id="hall-line2">您是第 <span class="num">36</span> 个来到这里的人。</p>
-          <p class="hall-line hall-dim" id="hall-line3">前三十五个，都已经归档了。</p>
-        </div>
-        <div class="hall-choices" id="hall-choices">
-          <button class="hall-btn hall-btn-leave" id="btn-leave">离开</button>
-          <button class="hall-btn hall-btn-go" id="btn-go">前往</button>
-        </div>
-        <div class="hall-note" id="hall-note"></div>
-      </div>
-      <div class="hall-vignette"></div>
-    </div>
-  </section>
-
-  <!-- ============ 3. 合同 / 记忆殿内部 ============ -->
-  <section class="screen" id="screen-contract" data-screen="contract">
-    <div class="ct-scene">
-      <canvas id="ct-rain" class="ct-rain"></canvas>
-
-      <!-- 3a. 机械化欢迎 -->
-      <div class="ct-voice" id="ct-voice">
-        <div class="voice-line" id="voice-line"></div>
-      </div>
-
-      <!-- 3b. 桌子与合同 -->
-      <div class="ct-room" id="ct-room">
-        <div class="ct-farwall"></div>
-        <div class="ct-desk" id="ct-desk">
-          <div class="desk-top"></div>
-          <div class="desk-front"></div>
-          <div class="contract-paper" id="contract-paper">
-            <div class="cp-head">记 忆 殿 · 顾 客 登 记</div>
-            <div class="cp-lines">
-              <div class="cp-line"><span>名称</span><i></i></div>
-              <div class="cp-line"><span>性别</span><i></i></div>
-              <div class="cp-line"><span>职业</span><i></i></div>
-              <div class="cp-line"><span>指纹</span><i class="cp-print"></i></div>
-            </div>
-            <div class="cp-foot">签字即视为同意被记录</div>
-          </div>
-          <div class="desk-lamp"></div>
-        </div>
-        <div class="ct-figure" id="ct-figure">
-          <div class="fig-head"></div>
-          <div class="fig-body"></div>
-        </div>
-        <div class="ct-figure-near" id="ct-figure-near">
-          <div class="fig-near-head" id="fig-near-head"></div>
-          <div class="fig-near-body"></div>
-        </div>
-        <div class="ct-hint" id="ct-hint"></div>
-      </div>
-
-      <!-- 3c. 合同表单 -->
-      <div class="form-wrap" id="form-wrap">
-        <div class="contract-doc" id="contract-doc">
-          <div class="doc-title">记 忆 殿 · 顾 客 登 记 表</div>
-          <div class="doc-sub">第 36 号</div>
-          <table class="doc-table">
-            <tr class="row-name">
-              <th>名称</th>
-              <td class="cell-val">
-                <input id="in-name" class="doc-input" maxlength="12" autocomplete="off" placeholder="请写下你的称呼">
-                <span class="redline" id="redline"></span>
-                <span class="red-36" id="red-36">三十六</span>
-              </td>
-            </tr>
-            <tr class="row-sex" id="row-sex">
-              <th>性别</th>
-              <td class="cell-val">
-                <label class="sex-pick"><input type="radio" name="sex" value="男"><span>男</span></label>
-                <label class="sex-pick"><input type="radio" name="sex" value="女"><span>女</span></label>
-                <span class="erase-mark" id="erase-mark"></span>
-              </td>
-            </tr>
-            <tr class="row-job">
-              <th>职业</th>
-              <td class="cell-val">
-                <input id="in-job" class="doc-input" maxlength="16" autocomplete="off" placeholder="请写下你的职业">
-                <span class="job-flag" id="job-flag">不必教</span>
-              </td>
-            </tr>
-            <tr class="row-fp">
-              <th>指纹</th>
-              <td class="cell-val">
-                <div class="fp-box" id="fp-box">
-                  <div class="fp-ring" id="fp-ring"></div>
-                  <svg class="fp-icon" id="fp-icon" viewBox="0 0 60 72" fill="none"
-                       stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                    <path d="M30 7c-12.5 0-21 9.5-21 22.5 0 8 1.6 14.5 4.6 20.5"/>
-                    <path d="M30 14c-9.2 0-15.5 7-15.5 16.5 0 7.5 1.5 13.5 4 18.5"/>
-                    <path d="M30 21c-5.6 0-9.6 4.6-9.6 10.4 0 7 1.6 12 3.8 16.6"/>
-                    <path d="M30 28c-2.4 0-4 2-4 4.6 0 6 1 10.6 3 14.4"/>
-                    <path d="M30 34.5c-.8 0-1.4.9-1.4 2.2 0 4.6.6 8.4 2 12"/>
-                    <path d="M37 9.5c9.6 3.4 15.4 12 15.4 22.5 0 8.4-1.8 15.4-4.6 21"/>
-                    <path d="M44 18c3.4 3.6 5 8.4 5 14.2 0 7-1.4 12.8-3.8 17.6"/>
-                  </svg>
-                  <div class="fp-tip" id="fp-tip">长按</div>
-                </div>
-                <div class="fp-code" id="fp-code"></div>
-              </td>
-            </tr>
-          </table>
-          <div class="doc-agree">本人自愿登记，并同意上述信息被永久记录。</div>
-          <div class="doc-flip" id="doc-flip">（纸的背面还有一页。翻过来。）</div>
-          <div class="doc-back" id="doc-back">
-            <div class="db-title">附 则</div>
-            <p>一、押品离手，不再归还。</p>
-            <p>二、记录可被覆盖三十五次。</p>
-            <p>三、第三十六条记录，由本人填写。</p>
-            <div class="db-note">（第三条的字迹和上面两条不一样。墨也新。）</div>
-          </div>
-          <button class="doc-submit" id="doc-submit" disabled>交 给 他</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 4. 20 秒黑暗 ============ -->
-  <section class="screen" id="screen-dark" data-screen="dark">
-    <div class="dark-room" id="dark-room">
-      <div class="dark-hint" id="dark-hint">……</div>
-    </div>
-  </section>
-
-  <!-- ============ 5. 突脸 ============ -->
-  <section class="screen" id="screen-doll" data-screen="doll">
-    <div class="doll-stage" id="doll-stage">
-      <img class="doll-img" id="doll-img" src="assets/characters/doll.png" alt="">
-      <div class="doll-noise"></div>
-    </div>
-  </section>
-
-  <!-- ============ 6. 柜台 / 大厅 ============ -->
-  <!-- ============================================================
-       第一层 · 店 面 —— 无
-       你在这里摸到的每一样东西，都是别人放下的。
-       看得见的这一层，最容易被当成全部。
-       下面还有三层：里间／渲染层（Tab）／根目录（F2 里 ls /var/records）
-       最后一层在页面底下。删掉 .cs-wall 才看得见。
-       上面还有一层：第 0 层，不在页面里。你坐着的地方。
-       ============================================================ -->
-  <section class="screen" id="screen-counter" data-screen="counter">
-    <div class="counter-scene" id="counter-scene" data-st="无">
-
-      <!-- 第四层 · 源 码 —— 领
-           这一层不该被看见。它被 .cs-wall 盖着。
-           在检查器里把 .cs-wall 删掉，或者给它加一句 display:none。
-           （删之前先看清楚：这块墙皮下面贴的是什么。） -->
-      <div id="strata-under" aria-hidden="true">
-        <div class="su-grid"></div>
-        <div class="su-cap">三十五张写好了。第三十六张，空着。</div>
-        <div class="su-ch">领</div>
-        <div class="su-tag">这一层不该被看见</div>
-      </div>
-
-      <div class="cs-wall"></div>
-
-      <!-- 长椅椅背 + 老爷爷 -->
-      <div class="cs-bench" id="cs-bench"></div>
-      <div class="cs-oldman" id="oldman">
-        <img src="assets/characters/ai.png" alt="" id="oldman-img">
-        <div class="cs-oldman-shadow"></div>
-      </div>
-
-      <!-- 掌柜 · 艾（可交谈） -->
-      <div class="cs-npc" id="cs-npc" title="掌柜 · 艾">
-        <span class="npc-ring"></span>
-        <span class="npc-tip">艾 · 掌柜</span>
-      </div>
-
-      <!-- 柜台后面的门（第二章才显形） -->
-      <div class="cs-door" id="cs-door" title="门">
-        <div class="dr-frame"></div>
-        <div class="dr-panel"></div>
-        <div class="dr-seam"></div>
-        <div class="dr-hole"></div>
-        <span class="dr-tip">门</span>
-      </div>
-
-      <!-- 左：柜子 -->
-      <div class="hotspot hs-cabinet" id="hs-cabinet" data-hs="cabinet">
-        <div class="hs-mark"></div>
-        <div class="cabinet-body">
-          <div class="cab-door"></div>
-          <div class="cab-door"></div>
-          <div class="cab-knob"></div>
-        </div>
-      </div>
-
-      <!-- 右：电脑桌 -->
-      <div class="hotspot hs-pc" id="hs-pc" data-hs="pc">
-        <div class="hs-mark"></div>
-        <div class="pc-monitor" id="pc-monitor">
-          <div class="pc-screen" id="pc-screen"></div>
-          <div class="pc-stand"></div>
-        </div>
-        <div class="pc-case" id="pc-case">
-          <div class="case-vent"></div>
-          <div class="case-led" id="case-led"></div>
-        </div>
-        <div class="pc-keyboard" id="pc-keyboard">
-          <div class="kb-rows" id="kb-rows"></div>
-        </div>
-        <div class="pc-desk-top"></div>
-        <div class="pc-crowbar" id="pc-crowbar" title="撬棍">
-          <span class="cb-shaft"></span>
-          <span class="cb-hook"></span>
-        </div>
-      </div>
-
-      <!-- 前景柜台 -->
-      <div class="cs-counter">
-        <div class="cs-counter-top"></div>
-        <div class="cs-counter-face"></div>
-      </div>
-
-      <!-- 柜台下的抽屉（第二章开启） -->
-      <div class="cs-drawer" id="cs-drawer" title="抽屉">
-        <div class="dw-face"><div class="dw-handle"></div><div class="dw-label">36</div></div>
-        <div class="dw-gap"></div>
-      </div>
-
-      <!-- 店里的东西：灯 / 水碗 / 纸钱 / 黄历 / 柜台底下 -->
-      <div class="omen om-lamp" id="om-lamp" title="长明灯">
-        <span class="om-flame"></span>
-        <span class="om-bowl-base"></span>
-        <span class="om-tip">灯</span>
-      </div>
-      <div class="omen om-bowl" id="om-bowl" title="水碗">
-        <span class="om-water"></span>
-        <span class="om-stick"></span>
-        <span class="om-tip">碗</span>
-      </div>
-      <div class="omen om-joss" id="om-joss" title="黄纸">
-        <span class="om-paper p1"></span>
-        <span class="om-paper p2"></span>
-        <span class="om-paper p3"></span>
-        <span class="om-tip">纸</span>
-      </div>
-      <div class="omen om-cal" id="om-cal" title="黄历">
-        <span class="om-cal-leaf"></span>
-        <span class="om-cal-num">十五</span>
-        <span class="om-tip">历</span>
-      </div>
-      <div class="omen om-form" id="om-form" title="空白的抵押单">
-        <span class="om-form-paper"></span>
-        <span class="om-tip">单</span>
-      </div>
-      <div class="omen om-book" id="om-book" title="柜台角落的册子">
-        <span class="om-book-cover"></span>
-        <span class="om-tip">册</span>
-      </div>
-      <div class="omen om-oil" id="om-oil" title="油壶">
-        <span class="om-oil-body"></span>
-        <span class="om-oil-spout"></span>
-        <span class="om-tip">油</span>
-      </div>
-      <div class="omen om-clock" id="om-clock" title="墙上的钟">
-        <span class="om-clock-face"></span>
-        <span class="om-clock-h"></span>
-        <span class="om-clock-m"></span>
-        <span class="om-tip">钟</span>
-      </div>
-      <div class="omen om-seam" id="om-seam" title="地板缝">
-        <span class="om-seam-line"></span>
-        <span class="om-tip">缝</span>
-      </div>
-      <div class="omen om-under" id="om-under" title="柜台底下">
-        <span class="om-under-txt">柜台底下</span>
-      </div>
-
-      <!-- 记忆细节 / 钥匙 状态 -->
-      <div class="cs-hud" id="cs-hud">
-        <div class="hud-row"><span class="hud-k">记忆细节</span><span class="hud-v" id="hud-detail">—</span></div>
-        <div class="hud-row"><span class="hud-k">钥匙</span><span class="hud-v" id="hud-key">—</span></div>
-        <div class="hud-row"><span class="hud-k">他的话</span><span class="hud-v" id="hud-lie">—</span></div>
-      </div>
-
-      <div class="cs-dialogue" id="cs-dialogue"></div>
-      <div class="cs-hint" id="cs-hint">点击画面中的物件</div>
-
-      <!-- 对话面板 -->
-      <div class="cs-dlg" id="cs-dlg">
-        <div class="dlg-panel">
-          <div class="dlg-name npc" id="dlg-name">艾</div>
-          <div class="dlg-text" id="dlg-text"></div>
-          <div class="dlg-choices" id="dlg-choices"></div>
-          <div class="dlg-foot"><span id="dlg-tip">点击继续</span><span class="dlg-logkey">L 回看</span><span class="dlg-caret">▾</span></div>
-        </div>
-      </div>
-
-      <!-- 换一只眼睛：纸的眼睛（P）。活人看人，纸看名字。 -->
-      <button class="pp-toggle" id="pp-toggle" title="换一只眼睛看（E）"><span>纸</span></button>
-      <div class="pp-layer" id="pp-layer" aria-hidden="true">
-        <div class="pp-grain"></div>
-        <div class="pp-spot pp-name" id="pp-name"><span class="pp-cap">他的名字</span></div>
-        <div class="pp-spot pp-wall" id="pp-wall"><span class="pp-cap">墙 里</span></div>
-        <div class="pp-spot pp-under" id="pp-under"><span class="pp-cap">柜台底下</span></div>
-        <div class="pp-spot pp-self" id="pp-self"><span class="pp-cap">我 的</span></div>
-        <div class="pp-note" id="pp-note">纸看见的是名字。点那四处，再点「纸」换回来。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6a. 抵押 · 记忆核验 ============ -->
-  <section class="screen" id="screen-verify" data-screen="verify">
-    <div class="vf-page">
-      <div class="vf-head">
-        <div class="vf-h-l">
-          <span class="vf-h-t">抵 押 · 记 忆 核 验</span>
-          <span class="vf-h-s">表单 036 ／ 三段以内，写细一点</span>
-        </div>
-        <button class="vf-back" id="vf-back">退 回 柜 台</button>
-      </div>
-      <div class="vf-body">
-        <div class="vf-left">
-          <div class="vf-paper">
-            <div class="vf-p-head">
-              <span>抵押物：一段记忆</span>
-              <span id="vf-count" class="vf-count">0 字</span>
-            </div>
-            <textarea id="vf-ta" spellcheck="false" placeholder="那年冬天特别冷，厨房的窗户上结了一层冰花……"></textarea>
-            <div class="vf-p-foot">
-              <div class="vf-samples">
-                <button class="vf-sample" data-i="0">样本·真的</button>
-                <button class="vf-sample" data-i="1">样本·太顺</button>
-                <button class="vf-sample" data-i="2">样本·对不上</button>
-                <button class="vf-wipe" id="vf-wipe">擦掉</button>
-              </div>
-              <button class="vf-run" id="vf-run">核 验</button>
-            </div>
-          </div>
-          <div class="vf-stage" id="vf-stage"></div>
-          <div class="vf-ask" id="vf-ask">
-            <div class="vf-ask-head">
-              <span class="vf-ask-who">柜台后面的人问</span>
-              <button class="vf-ask-skip" id="vf-ask-skip">不 答</button>
-            </div>
-            <div class="vf-ask-q" id="vf-ask-t"></div>
-            <div class="vf-ask-row">
-              <textarea id="vf-ask-ta" rows="2" spellcheck="false" placeholder="答一句。别绕。"></textarea>
-              <button class="vf-ask-ok" id="vf-ask-ok">答</button>
-            </div>
-            <div class="vf-ask-note">（它只问一次。答不答，都记在单子上。）</div>
-          </div>
-          <div class="vf-hist-wrap">
-            <div class="vf-hist-h">最近抵押</div>
-            <div id="vf-hist"></div>
-          </div>
-          <div class="vf-legend">
-            <div class="vf-l-h">核 验 四 段</div>
-            <div class="vf-l-row"><b>①</b><span>本地分析：五感开了几条 / 落不落地 / 时间线推回去</span></div>
-            <div class="vf-l-row"><b>②</b><span>追问：你最缺的那一块，它问一句，你答一句</span></div>
-            <div class="vf-l-row"><b>③</b><span>联网核验：把年份、地名、人名拿去搜一遍</span></div>
-            <div class="vf-l-row"><b>④</b><span>跨次比对：和你之前抵押过的记忆对不对得上</span></div>
-            <div class="vf-l-note">它不判断"是不是真的"。它判断"这段话里，有没有人真的在场"。</div>
-          </div>
-        </div>
-        <div class="vf-right">
-          <div class="vf-grades">
-            <span style="--g:#ffd700">璀璨 ≥85</span>
-            <span style="--g:#8bc34a">鲜活 ≥65</span>
-            <span style="--g:#bcaaa4">褪色 ≥40</span>
-            <span style="--g:#6d6d6d">碎裂 &lt;40</span>
-          </div>
-          <div class="vf-result" id="vf-result"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6b. 账本 · 抽屉锁 ============ -->
-  <section class="screen" id="screen-ledger" data-screen="ledger">
-    <div class="lg-wrap">
-      <div class="lg-book">
-        <div class="lg-spine"></div>
-        <div class="lg-page">
-          <div class="lg-title">抵 押 账</div>
-          <div class="lg-sub">第三十一号 — 第三十三号　·　共三十五页，缺三页</div>
-          <div class="lg-rule" id="lg-rule"></div>
-          <div class="lg-rows" id="lg-rows"></div>
-          <div class="lg-clues">
-            <div class="lg-clues-h">页脚，另一种笔迹：</div>
-            <div id="lg-clue-list"></div>
-          </div>
-        </div>
-      </div>
-      <div class="lg-lock">
-        <div class="lg-lock-h">抽 屉 锁</div>
-        <div class="lg-slots" id="lg-slots"></div>
-        <div class="lg-lock-tip">每一格，对应上面一行账。<br>点账上的「钥匙」那一格改品级。</div>
-        <div class="lg-msg" id="lg-msg"></div>
-        <button class="lg-btn" id="lg-check">合 上 账 本</button>
-        <button class="lg-btn lg-btn-ghost" id="lg-back">退回柜台</button>
-        <div class="lg-hint" id="lg-hint"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6c. 记忆胶片 ============ -->
-  <section class="screen" id="screen-film" data-screen="film">
-    <div class="fm-wrap">
-      <div class="fm-head">
-        <div class="fm-title">第 36 号 · 已 剪</div>
-        <div class="fm-sub">八段胶片，被剪散了。点两段，交换位置，把它们接回去。</div>
-      </div>
-      <div class="fm-strips" id="fm-strips"></div>
-      <div class="fm-foot">
-        <div class="fm-detail" id="fm-detail">已经接对：0 / 8</div>
-        <div class="fm-msg" id="fm-msg"></div>
-        <div class="fm-btns">
-          <button class="fm-btn fm-btn-ghost" id="fm-hint">让他念一遍</button>
-          <button class="fm-btn" id="fm-check">接 上</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6d. 愿望天平 ============ -->
-  <section class="screen" id="screen-scale" data-screen="scale">
-    <div class="sc-wrap">
-      <div class="sc-head">
-        <div class="sc-title">愿 望 · 抵 押</div>
-        <div class="sc-sub" id="sc-sub">选一个愿望。选完了，就不能反悔。</div>
-      </div>
-      <div class="sc-wishes" id="sc-wishes"></div>
-      <div class="sc-stage" id="sc-stage">
-        <div class="sc-beam" id="sc-beam">
-          <div class="sc-arm sc-arm-l"><div class="sc-cord"></div><div class="sc-pan"><span id="sc-left-txt">愿</span></div></div>
-          <div class="sc-arm sc-arm-r"><div class="sc-cord"></div><div class="sc-pan"><span id="sc-right-txt">0</span></div></div>
-          <div class="sc-rod"></div>
-          <div class="sc-pivot"></div>
-        </div>
-        <div class="sc-base"></div>
-        <div class="sc-poise" id="sc-poise">左：空　右：0 两</div>
-        <div class="sc-stones" id="sc-stones"></div>
-        <div class="sc-stones-tip">砝码只有这五块，每块只能用一次。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6e. 证物册 ============ -->
-  <section class="screen" id="screen-stash" data-screen="stash">
-    <div class="ps-wrap">
-      <div class="ps-head">
-        <div class="ps-title">证 物</div>
-        <div class="ps-sub">他说的每句话，都能在这店里找到反证。<span class="ps-count" id="ps-count"></span></div>
-      </div>
-      <div class="ps-list" id="ps-list"></div>
-      <div class="ps-foot">
-        <button class="ps-btn" id="ps-back">合 上</button>
-        <div class="ps-note">按 <kbd>J</kbd> 随时翻开</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6f. 叫魂 ============ -->
-  <section class="screen" id="screen-soul" data-screen="soul">
-    <div class="sl-wrap">
-      <div class="sl-head">
-        <div class="sl-title">门 缝</div>
-        <div class="sl-sub" id="sl-sub">有人在门外叫你的名字。</div>
-      </div>
-      <div class="sl-door">
-        <div class="sl-gap" id="sl-gap"><div class="sl-shadow" id="sl-shadow"></div></div>
-      </div>
-      <div class="sl-text" id="sl-text"></div>
-      <div class="sl-acts" id="sl-acts">
-        <button class="sl-btn" id="sl-yes">应 一 声</button>
-        <button class="sl-btn sl-no" id="sl-no">不 应</button>
-      </div>
-      <div class="sl-tip" id="sl-tip">听清楚 —— 先到的是脚步，还是声音。</div>
-    </div>
-  </section>
-
-  <!-- ============ 7. 修电脑 · 节奏 ============ -->
-  <section class="screen" id="screen-rhythm" data-screen="rhythm">
-    <div class="rh-wrap">
-      <div class="rh-head">
-        <div class="rh-title">BIOS 自检 · 键盘响应</div>
-        <div class="rh-sub" id="rh-sub">跟着重音敲。别抢拍。</div>
-      </div>
-      <div class="rh-track" id="rh-track">
-        <div class="rh-line"></div>
-        <div class="rh-hits" id="rh-hits"></div>
-        <div class="rh-cursor" id="rh-cursor"></div>
-      </div>
-      <div class="rh-meter">
-        <div class="rh-combo" id="rh-combo">0 / 0</div>
-        <div class="rh-feedback" id="rh-feedback"></div>
-      </div>
-      <div class="rh-tip">按 <kbd>空格</kbd> 或点击重音</div>
-      <div class="rh-escape" id="rh-escape">太难了，回柜台找点工具</div>
-    </div>
-  </section>
-
-  <!-- ============ 7b. 修电脑 · 撬机箱 ============ -->
-  <section class="screen" id="screen-pry" data-screen="pry">
-    <div class="pry-wrap">
-      <div class="pry-head">
-        <div class="pry-title">撬 开 机 箱 盖</div>
-        <div class="pry-sub" id="pry-sub">四个角，一个一个来。</div>
-      </div>
-      <div class="pry-case" id="pry-case">
-        <div class="pry-plate"></div>
-        <div class="corner c-tl" data-corner="0"><span class="corner-hole"></span><span class="corner-num"></span></div>
-        <div class="corner c-tr" data-corner="1"><span class="corner-hole"></span><span class="corner-num"></span></div>
-        <div class="corner c-br" data-corner="2"><span class="corner-hole"></span><span class="corner-num"></span></div>
-        <div class="corner c-bl" data-corner="3"><span class="corner-hole"></span><span class="corner-num"></span></div>
-        <div class="pry-scratch" id="pry-scratch"></div>
-        <div class="hidden-spot" id="hidden-spot"></div>
-      </div>
-      <div class="pry-foot">
-        <span id="pry-hint">用撬棍抵住螺丝孔，反复撬动</span>
-        <span class="pry-count" id="pry-count"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 7c. 密码 ============ -->
-  <section class="screen" id="screen-lock" data-screen="lock">
-    <div class="lock-wrap">
-      <div class="lock-case">
-        <div class="lock-title">MEMORY&nbsp;VAULT&nbsp;·&nbsp;INPUT&nbsp;PASSCODE</div>
-        <div class="lock-display" id="lock-display">_____</div>
-        <div class="lock-keys" id="lock-keys"></div>
-        <div class="lock-hint" id="lock-hint">便签上写着：？ 位</div>
-        <div class="lk-prog" id="lk-prog"></div>
-      </div>
-      <div class="lock-side">
-        <div class="uv-lamp" id="uv-lamp" title="紫光灯">
-          <div class="uv-beam" id="uv-beam"></div>
-          <div class="uv-body">UV</div>
-        </div>
-        <div class="uv-note" id="uv-note">柜台上有一支紫光灯。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 8. Windows 98 ============ -->
-  <section class="screen" id="screen-win98" data-screen="win98">
-    <div class="w98" id="w98">
-      <div class="w98-desktop" id="w98-desktop">
-        <div class="w98-icons" id="w98-icons">
-          <div class="w98-icon" id="icon-folder">
-            <div class="ico-folder"></div>
-            <div class="ico-label" id="ico-label">新建文件夹</div>
-          </div>
-          <div class="w98-icon" id="icon-bin">
-            <div class="ico-bin"></div>
-            <div class="ico-label">回收站</div>
-          </div>
+          <dl class="m-meta">
+            <div><dt>模 式</dt><dd>经营 / 恐怖（可选）</dd></div>
+            <div><dt>時 長</dt><dd>单局 40–90 分钟</dd></div>
+            <div><dt>存 檔</dt><dd>自动 + 手动 / 可导出</dd></div>
+            <div><dt>年 齡</dt><dd>15+ / 恐怖 18+</dd></div>
+          </dl>
         </div>
 
-        <div class="w98-win" id="w98-win">
-          <div class="w98-titlebar" id="w98-titlebar">
-            <span class="w98-ticon" id="w98-ticon">▤</span>
-            <span class="w98-ttitle" id="w98-ttitle">我的电脑</span>
-            <span class="w98-tbtns"><i>_</i><i>□</i><i class="x" id="w98-close">×</i></span>
-          </div>
-          <div class="w98-menu" id="w98-menu"><span>文件</span><span>编辑</span><span>查看</span><span>帮助</span></div>
-          <div class="w98-addr" id="w98-addr">地址：我的电脑</div>
-          <div class="w98-content" id="w98-content"></div>
-          <div class="w98-status" id="w98-status">1 个对象</div>
-        </div>
-
-        <div class="w98-taskbar">
-          <button class="w98-start">开始</button>
-          <div class="w98-tasks" id="w98-tasks"></div>
-          <div class="w98-tray">🔊 23:5<span id="w98-clock">9</span></div>
+        <div class="acts">
+          <a class="enter" href="https://myzlm.github.io/game/">入 卷</a>
+          <button class="expand" data-open="oj" type="button">展 卷</button>
         </div>
       </div>
-      <div class="ctx-menu" id="ctx-menu">
-        <div class="ctx-item" data-act="open">打开</div>
-        <div class="ctx-item" data-act="print">打印</div>
-        <div class="ctx-sep"></div>
-        <div class="ctx-item ctx-dis" data-act="copy">复制</div>
-        <div class="ctx-item ctx-dis" data-act="prop">属性</div>
-      </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- ============ 9. 打印机 ============ -->
-  <section class="screen" id="screen-print" data-screen="print">
-    <div class="pr-wrap">
-      <div class="pr-printer" id="pr-printer">
-        <div class="pr-body"></div>
-        <div class="pr-slot"></div>
-        <div class="pr-paper" id="pr-paper">
-          <div class="pr-paper-inner" id="pr-paper-inner">
-            <div class="pp-title">记 忆 档 案 · 第 36 号</div>
-            <div class="pp-body" id="pp-body"></div>
-          </div>
-        </div>
-        <div class="pr-led" id="pr-led"></div>
-      </div>
-      <div class="pr-status" id="pr-status">打印队列：空</div>
-      <div class="pr-hint" id="pr-hint"></div>
-    </div>
-  </section>
+  </main>
 
-  <!-- ============ 10. 结束 ============ -->
-  <!-- ============ 8. 第四章 · 渲染层 ============ -->
-  <!-- 第二层 · 渲 染 —— 人
-       这面墙是 div。影子是一层 clip-path。人也是。
-       展开 #screen-layer，注释节点里还有半个字。 -->
-  <section class="screen" id="screen-layer" data-screen="layer">
-    <div class="ly-wrap" id="ly-wrap" data-stage="room" data-st="人">
-
-      <div class="ly-room">
-        <div class="ly-backwall" id="ly-backwall"></div>
-        <div class="ly-figure" id="ly-figure">
-          <span class="fg-front"></span><span class="fg-edge"></span>
-        </div>
-        <div class="ly-floor" id="ly-floor"></div>
-        <div class="ly-wall" id="ly-wall"><span class="ly-wall-line"></span></div>
-        <!-- 人是 #npc.艾，墙是 #wall。墙的 z-index 比人高，所以你看不见人。 -->
-      </div>
-
-      <div class="ly-ins" id="ly-ins">
-        <div class="ly-ins-h">检查器 · elements</div>
-        <div class="ly-ins-list" id="ly-ins-list"></div>
-        <div class="ly-ins-f">↑↓ 改 z-index　·　Tab 收起</div>
-      </div>
-
-      <div class="ly-nar" id="ly-nar"></div>
-
-      <div class="ly-run" id="ly-run">
-        <div class="ly-lane" id="ly-lane">
-          <div class="ly-frame" id="ly-frame">帧 0000</div>
-          <div class="ly-me" id="ly-me"></div>
-          <div class="ly-it" id="ly-it"></div>
-          <div class="ly-door2" id="ly-door2"></div>
-        </div>
-        <div class="ly-hud">
-          <span id="ly-left">断点 3 次</span>
-          <button class="ly-btn" id="ly-frz">打 断 点 · P</button>
-          <button class="ly-btn ly-btn-go" id="ly-step">前 进</button>
-        </div>
-      </div>
-
-      <div class="ly-doorwrap" id="ly-doorwrap">
-        <div class="ly-door3" id="ly-door3"><span class="ly-door-knob"></span></div>
-        <div class="ly-door-hint" id="ly-door-hint">没有把手。也没有 onclick。</div>
-        <div class="ly-badge" id="ly-badge">&lt;/&gt;&nbsp;&nbsp;F2</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ 9. 第五章 · 根目录 ============ -->
-  <!-- 第三层 · 根 目 录 —— 认
-       三十七行。三十六行有名字，一行没有。
-       那一行不是空的。它是还没被写的那一行。
-       押品那一栏写着一个字：认。
-       （cat /var/records/37） -->
-  <section class="screen" id="screen-root" data-screen="root">
-    <div class="rt-wrap" id="rt-wrap" data-stage="list" data-st="认">
-
-      <div class="rt-head">
-        <div class="rt-title">/var/records</div>
-        <div class="rt-sub" id="rt-sub">— 记录库 · 37 行 —</div>
-      </div>
-
-
-      <div class="rt-list" id="rt-list"></div>
-      <div class="rt-list-hint" id="rt-list-hint">（F2 可以打开控制台。有些行，用 grep 找更快。）</div>
-      <button class="rt-anom" id="rt-anom">这三十七行里，有七行是假的</button>
-      <button class="rt-anom" id="rt-zero">名单底下还有一行，编号 000</button>
-      <div class="rt-nar" id="rt-nar"></div>
-
-      <div class="rt-detail" id="rt-detail">
-        <div class="rt-dh">record #036</div>
-        <pre class="rt-json" id="rt-json"></pre>
-      </div>
-
-      <div class="rt-confirm" id="rt-confirm">
-        <div class="rt-q">覆盖之前，写下你的名字。</div>
-        <div class="rt-in-row">
-          <input id="rt-name" autocomplete="off" spellcheck="false" maxlength="12" placeholder="第一章你写过的那个" />
-          <button id="rt-send">写 下</button>
-        </div>
-        <div class="rt-msg" id="rt-msg"></div>
-        <div class="rt-tries" id="rt-tries">还有 3 次</div>
-      </div>
-
-      <div class="rt-choice" id="rt-choice">
-        <button class="rt-c" data-c="overwrite">覆 盖</button>
-        <button class="rt-c" data-c="delete">删 除</button>
-        <button class="rt-c" data-c="logout">退 出</button>
-        <button class="rt-c rt-c-true" id="rt-unbind" data-c="unbind">（把那一行划掉）</button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ 6. 收摊（最后一班） ============ -->
-  <section class="screen" id="screen-duty" data-screen="duty">
-    <div class="dt-wrap" id="dt-wrap" data-stage="intro">
-      <div class="dt-lamp" id="dt-lamp" data-lvl="low"><i></i><b></b></div>
-
-      <div class="dt-top">
-        <div class="dt-no" id="dt-no"></div>
-        <div class="dt-name" id="dt-name">—</div>
-        <div class="dt-meta" id="dt-meta"></div>
-      </div>
-
-      <div class="dt-relic" id="dt-relic"></div>
-      <div class="dt-say" id="dt-say"></div>
-      <div class="dt-acts" id="dt-acts"></div>
-
-      <div class="dt-ledger">
-        <span class="dt-lg-k">你 的 油</span>
-        <span class="dt-lg-track"><i id="dt-ledger-bar"></i></span>
-        <span class="dt-lg-n" id="dt-ledger-n">8</span>
-        <span class="dt-lg-gap"></span>
-        <span class="dt-lg-k">账</span>
-        <span class="dt-lg-book" id="dt-book-n">0</span>
-      </div>
-
-      <div class="dt-sum" id="dt-sum"></div>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-end" data-screen="end">
-    <div class="end-wrap">
-      <div class="end-text" id="end-text"></div>
-      <button class="end-restart" id="end-restart">重 开</button>
-    </div>
-  </section>
-
-  <!-- ============ 9c. 墨韵 · 科技卷轴 ============ -->
-  <section class="screen" id="screen-moyun" data-screen="moyun">
-    <div class="my-page">
-      <div class="my-scroll">
-        <div class="my-head">
-          <div class="my-title-box">
-            <div class="my-title">墨 韵</div>
-            <div class="my-sub">科技卷轴　·　以古法落墨，以科技解迷</div>
-          </div>
-          <div class="my-seal">卷</div>
-          <button class="my-back" id="my-back">收 起</button>
-        </div>
-        <div class="my-body">
-          <aside class="my-left">
-            <div class="my-l-h">密 文 · 八</div>
-            <div id="my-list"></div>
-            <div class="my-l-note">解开的会自己回到世界里去。</div>
-          </aside>
-          <div class="my-mid">
-            <div class="my-m-title" id="my-title">—</div>
-            <div class="my-m-place" id="my-place">—</div>
-            <div class="my-cipher" id="my-cipher"></div>
-            <button class="my-copy" id="my-cipher-copy" hidden></button>
-            <div class="my-hint" id="my-hint"></div>
-            <div class="my-keys">
-              <button class="my-key on" data-k="base">基础码</button>
-              <button class="my-key" data-k="memory">记忆码</button>
-              <button class="my-key" data-k="action">行为码</button>
-              <button class="my-key" data-k="sigil">印记</button>
-            </div>
-            <div class="my-keyval" id="my-keyval"></div>
-            <div class="my-algs">
-              <button class="my-alg" data-a="caesar">凯撒</button>
-              <button class="my-alg" data-a="vigenere">维吉尼亚</button>
-              <button class="my-alg" data-a="rail">栅栏</button>
-              <button class="my-alg" data-a="atbash">反转</button>
-              <button class="my-alg" data-a="morse">摩斯</button>
-              <button class="my-alg" data-a="bacon">培根</button>
-              <button class="my-alg" data-a="aes">AES</button>
-              <button class="my-alg" data-a="ancient">古法五层</button>
-              <button class="my-alg" data-a="plain">原文</button>
-            </div>
-            <button class="my-solve" id="my-solve">一 键 智 能 解 密</button>
-            <div class="my-cands" id="my-cands"></div>
-            <div class="my-input-row">
-              <input type="text" id="my-input" placeholder="也可以写下你猜的明文，回车校验">
-              <button id="my-check">校</button>
-            </div>
-            <div class="my-alg-tip" id="my-alg-tip"></div>
-          </div>
-          <div class="my-right">
-            <div class="my-r-h">回 写</div>
-            <div class="my-out" id="my-output">
-              <div class="my-plain" id="my-plain"></div>
-              <div class="my-reward" id="my-reward"></div>
-              <button class="my-clip" id="my-copy">抄 下</button>
-            </div>
-            <div class="my-r-note">
-              真名是密钥。<br>层级不对，解出来全是乱码。<br><br>
-              基础码 → 凯撒 / 维吉尼亚<br>
-              记忆码 → AES-GCM<br>
-              行为码 → 栅栏<br>
-              印记 → 古法五层<br><br>
-              古法五层落到纸上，<br>只剩 0—9 与 A—J。<br>
-              它不怕你抄，怕你不认得。<br><br>
-              反转 / 摩斯 / 培根<br>
-              <b>不用钥匙。</b>谁拿到都能读——所以写字的人赌你不会试。
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 9c-2. 灯油 ============ -->
-  <section class="screen" id="screen-oil" data-screen="oil">
-    <div class="oil-wrap">
-      <div class="oil-head">
-        <div class="oil-t">灯 油</div>
-        <div class="oil-s">八钱油，三只碗。两盏灯要烧到同一个时辰。</div>
-      </div>
-      <div class="oil-bowls" id="oil-bowls"></div>
-      <div class="oil-note">点一只碗，再点另一只——油会自己流过去，流到满或流干为止。</div>
-      <div class="oil-msg" id="oil-msg"></div>
-      <div class="oil-btns">
-        <button class="oil-b" id="oil-hint">提 示</button>
-        <button class="oil-b" id="oil-reset">重 来</button>
-        <button class="oil-b ghost" id="oil-back">回 柜 台</button>
-        <span class="oil-steps" id="oil-steps">倒 0 次</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 9c-3. 墙上的钟 ============ -->
-  <section class="screen" id="screen-clock" data-screen="clock">
-    <div class="cl-wrap">
-      <div class="cl-left">
-        <div class="cl-face">
-          <span class="cl-ticks"></span>
-          <span class="cl-hand cl-h" id="cl-hour"></span>
-          <span class="cl-hand cl-m" id="cl-min"></span>
-          <span class="cl-pin"></span>
-        </div>
-        <div class="cl-read" id="cl-read">下午 12:00</div>
-        <button class="cl-ampm pm" id="cl-ampm">午 后</button>
-      </div>
-      <div class="cl-right">
-        <div class="cl-t">墙 上 的 钟</div>
-        <div class="cl-notes">
-          <p>钟背刻着两个字：<b>三</b>、<b>未过半</b>。</p>
-          <p>记录卡最后一行：<b>expire 今夜 03:14</b>。</p>
-          <p>账本页脚：<b>屋里的钟只走一遍。走到头，回到十二。</b></p>
-        </div>
-        <div class="cl-pad">
-          <button class="cl-k" data-cl="h" data-v="-1">时针 −</button>
-          <button class="cl-k" data-cl="h" data-v="1">时针 +</button>
-        </div>
-        <div class="cl-pad">
-          <button class="cl-k" data-cl="m" data-v="-5">分 −5</button>
-          <button class="cl-k" data-cl="m" data-v="-1">分 −1</button>
-          <button class="cl-k" data-cl="m" data-v="1">分 +1</button>
-          <button class="cl-k" data-cl="m" data-v="5">分 +5</button>
-        </div>
-        <div class="cl-msg" id="cl-msg"></div>
-        <div class="cl-btns">
-          <button class="cl-b" id="cl-check">对 时</button>
-          <button class="cl-b" id="cl-hint">提 示</button>
-          <button class="cl-b ghost" id="cl-back">回 柜 台</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 9c-4. 地板上的刻痕 ============ -->
-  <section class="screen" id="screen-scratch" data-screen="scratch">
-    <div class="kh-wrap">
-      <div class="kh-plane">
-        <div class="kh-groups" id="kh-groups"></div>
-        <div class="kh-hatch" id="kh-hatch"><span>暗 格</span></div>
-      </div>
-      <div class="kh-side">
-        <div class="kh-t">地 板 上 的 刻 痕</div>
-        <div class="kh-legend">
-          <div class="kh-row">
-            <i class="kh-n deep"></i><i class="kh-n shal"></i><i class="kh-n shal"></i><i class="kh-n shal"></i><b>一</b>
-          </div>
-          <div class="kh-note">砖角有人用炭写着：深者为一，浅者为零。四道一组，一数。</div>
-        </div>
-        <div class="kh-in-row">
-          <input id="kh-input" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="六个数" />
-          <button id="kh-check">开</button>
-        </div>
-        <div class="kh-msg" id="kh-msg"></div>
-        <div class="kh-btns">
-          <button class="kh-b" id="kh-hint">提 示</button>
-          <button class="kh-b ghost" id="kh-back">回 柜 台</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 9c-5. 七行假记录 ============ -->
-  <section class="screen" id="screen-anomaly" data-screen="anomaly">
-    <div class="an-wrap">
-      <div class="an-head">
-        <div class="an-t">三 十 七 行</div>
-        <div class="an-s">其中七行是假的。点一行，标一行。</div>
-        <div class="an-count" id="an-count">0 / 7</div>
-      </div>
-      <div class="an-body">
-        <div class="an-main">
-          <div class="an-th">
-            <span>编号</span><span>名字</span><span>押品</span><span>状态</span><span class="an-th-d">日期</span><span></span>
-          </div>
-          <div class="an-list" id="an-list"></div>
-        </div>
-        <aside class="an-side">
-          <div class="an-rule-t">什么算假</div>
-          <ul class="an-rule">
-            <li>两个记录不会同名同姓</li>
-            <li>押品是「身」的，不会「已释放」</li>
-            <li>日期只会往后走</li>
-            <li>编号是连着的</li>
-            <li>你的名字不在别人的行里</li>
-            <li>状态只有「已释放」「待覆盖」两种</li>
-          </ul>
-          <div class="an-reveal" id="an-reveal"></div>
-          <div class="an-msg" id="an-msg"></div>
-          <div class="an-btns">
-            <button class="an-b" id="an-check">校 验</button>
-            <button class="an-b" id="an-hint">提 示</button>
-            <button class="an-b ghost" id="an-back">回 记 录 库</button>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 9d. 终章 · 回响 ============ -->
-  <section class="screen" id="screen-space" data-screen="space">
-    <div class="sp-wrap" id="sp-stage" data-view="front" data-shift="0"></div>
-  </section>
-
-  <!-- ============ 柜台底下的木箱：六件手上的活 ============ -->
-  <section class="screen" id="screen-hands" data-screen="hands">
-    <div class="hx-wrap">
-      <div class="hx-head">
-        <div class="hx-t">六 件 手 上 的 活</div>
-        <div class="hx-s" id="hx-sub"></div>
-      </div>
-      <div class="hx-grid" id="hx-grid"></div>
-      <div class="hx-stage" id="hx-stage"></div>
-      <div class="hx-tail" id="hx-tail"></div>
-      <div class="hx-foot">
-        <span class="hx-count" id="hx-count">0 / 6</span>
-        <button class="hx-b ghost" id="hx-back">回 去</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 第七章 · 门外 ============ -->
-  <section class="screen" id="screen-street" data-screen="street">
-    <div class="st-wrap" id="st-wrap" data-stage="intro">
-      <div class="st-head">
-        <div class="st-t" id="st-t">门 外</div>
-        <div class="st-s" id="st-s"></div>
-      </div>
-
-      <div class="st-run" id="st-run">
-        <div class="st-fog"></div>
-        <div class="st-houses" id="st-houses"></div>
-        <div class="st-end" id="st-end">
-          <div class="st-case" id="st-case"><i></i></div>
-          <span class="st-end-t">街 尽 头</span>
-        </div>
-      </div>
-
-      <div class="st-stop" id="st-stop">
-        <div class="st-scene" id="st-scene">
-          <div class="st-pool"></div>
-          <div class="st-fig"><i class="hd"></i><i class="bd"></i></div>
-          <div class="st-prop" id="st-prop"></div>
-        </div>
-        <div class="st-text" id="st-text"></div>
-        <div class="st-acts" id="st-acts"></div>
-      </div>
-
-      <div class="st-foot">
-        <span class="st-n" id="st-n">0 / 5</span>
-        <span class="st-paper" id="st-paper">手里还有一张纸</span>
-        <button class="st-b ghost" id="st-out">回 柜 台</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-night" data-screen="night">
-    <div class="ng-wrap" id="ng-wrap" data-stage="intro">
-      <div class="ng-lamp"></div>
-      <div class="ng-head">
-        <span class="ng-no" id="ng-no">守 夜</span>
-        <span class="ng-name" id="ng-name">七 则</span>
-      </div>
-      <div class="ng-dots" id="ng-dots"></div>
-      <div class="ng-text" id="ng-text"></div>
-      <div class="ng-more" id="ng-more">往 下</div>
-      <div class="ng-acts">
-        <button class="ng-b ghost" id="nt-prev">上 一 则</button>
-        <button class="ng-b" id="nt-next">听 他 说</button>
-        <button class="ng-b ghost" id="nt-out">回 柜 台</button>
-      </div>
-      <div class="ng-foot">
-        <span class="ng-hint">柜台上那张纸钱，压在灯底下</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="screen-final" data-screen="final">
-    <div class="fn-page" id="fn-wrap" data-stage="text">
-      <div class="fn-inner">
-        <div class="fn-cap">终 章 · 回 响</div>
-        <div class="fn-text" id="fn-text"></div>
-        <div class="fn-choice" id="fn-choice"></div>
-        <div class="fn-end" id="fn-end">
-          <div class="fn-end-top">
-            <span class="fn-end-no" id="fn-end-no">结局 01 / 23</span>
-            <span class="fn-end-name" id="fn-end-name">传承者</span>
-            <span class="fn-end-tone" id="fn-end-tone">悲壮的浪漫</span>
-          </div>
-          <div class="fn-end-text" id="fn-end-text"></div>
-          <div class="fn-card" id="fn-card"></div>
-          <div class="fn-btns">
-            <button class="fn-b" id="fn-file">拿走桌面上的文件</button>
-            <button class="fn-b" id="fn-archive">打开档案册</button>
-            <button class="fn-b ghost" id="fn-restart">重 开</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 全局覆盖层 ============ -->
-  <div class="overlay" id="ov-alert">
-    <div class="win-alert" id="win-alert">
-      <div class="wa-titlebar">
-        <span class="wa-shield">⚠</span>
-        <span>Windows 安全</span>
-        <span class="wa-x">×</span>
-      </div>
-      <div class="wa-body">
-        <div class="wa-icon">⚠</div>
-        <div class="wa-text">
-          <b>你的组织已阻止此应用</b>
-          <p>此应用已被组策略禁止运行。如果你知道此应用的来源，可以请求管理员解除限制。</p>
-          <p class="wa-sub">发布者：未知　|　文件：代码之下.exe</p>
-        </div>
-      </div>
-      <div class="wa-btns"><button>确定</button><button>更多信息</button></div>
-    </div>
+  <div class="void" id="void" hidden>
+    <p class="void-t">卷 不 在 此</p>
+    <p class="void-s">这一格里没有东西。要么是名字写错了，要么是那一卷还没写。</p>
+    <a class="void-a" href="./">回 到 全 部</a>
   </div>
 
-  <div class="overlay" id="ov-notresp">
-    <div class="win-alert nr">
-      <div class="wa-titlebar"><span>代码之下</span><span class="wa-x">×</span></div>
-      <div class="wa-body">
-        <div class="wa-icon">⏳</div>
-        <div class="wa-text"><b>程序未响应</b><p>如果继续等待，此程序可能会响应。<br>若要关闭此程序，请单击"结束"。</p></div>
-      </div>
-      <div class="wa-btns"><button id="nr-wait">等待</button><button id="nr-kill">结束</button></div>
-    </div>
-  </div>
+  <footer class="foot">
+    <span>藏卷 · 二〇二六 · 两卷</span>
+    <span class="foot-mid">卷内无回程。欲返，按浏览器后退。</span>
+    <a href="https://github.com/myzlm" target="_blank" rel="noopener">github / myzlm</a>
+  </footer>
 
-  <div class="overlay" id="ov-reboot">
-    <div class="reboot">
-      <div class="rb-logo">◤</div>
-      <div class="rb-text" id="rb-text">正在重新启动，请稍候……</div>
-      <div class="rb-bar"><div class="rb-fill" id="rb-fill"></div></div>
-    </div>
-  </div>
-
-  <div class="overlay" id="ov-ach">
-    <div class="ach-card" id="ach-card" data-cat="通">
-      <div class="ach-badge">🏆</div>
-      <div class="ach-body">
-        <div class="ach-head">
-          <span class="ach-label" id="ach-label">成就达成</span>
-          <span class="ach-cat" id="ach-cat">疯</span>
-          <span class="ach-prog" id="ach-prog">1 / 46</span>
-        </div>
-        <div class="ach-name" id="ach-name">急也没用</div>
-        <div class="ach-desc" id="ach-desc">在黑暗里按了一百下。</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="ov-scare">
-    <div class="scare-box" id="scare-box">
-      <div class="scare-eyes" id="scare-eyes"></div>
-      <div class="scare-text" id="scare-text">你是不小心的吧？</div>
-    </div>
-  </div>
-
-  <div class="overlay" id="ov-break">
-    <div class="break-screen" id="break-screen"></div>
-  </div>
-
-  <!-- 代码透视 / 弹幕 -->
-  <div class="persp" id="persp"></div>
-  <div class="danmaku" id="danmaku"></div>
-
-  <!-- 玩家手册：柜台角落那本被人翻烂的册子 -->
-  <div class="manual" id="manual">
-    <div class="mn-page">
-      <div class="mn-head">
-        <span class="mn-t">玩家手册</span>
-        <span class="mn-s">第 36 版 · 唯一一册 · 不许带走</span>
-        <button class="mn-x" id="mn-x">×</button>
-      </div>
-      <div class="mn-body">
-        <p class="mn-lead">如果你在读这个，说明你已经进来了。以下几条，是前人用三十五次失败换的。</p>
-        <ol class="mn-list">
-          <li><b>不要问这是哪。</b>问得越多，它越像你记得的地方。</li>
-          <li><b>抵押的记忆不能重复用。</b>同一段押两次，第二次它就不认了。</li>
-          <li><b>写细。</b>光、声音、手上的触感。它分辨不了真假，只分辨像不像一个人真的记得。</li>
-          <li><b>他说的每句话都有一件东西对不上。</b>对不上不是破绽，是提示。</li>
-          <li><b>锁在键盘上，不在门上。</b>紫光只照一次。</li>
-          <li><b>不要在原路返回的时候回头。</b>长廊会原谅你一次，第二次不会。</li>
-          <li><b>卷轴要两层才开。</b>密钥分四层：基础、记忆、行动、印记。同一把钥匙换不同的门试试。</li>
-          <li><b>代码能改。</b>你在透视里看见的那些节点，有的能删，有的删了你也不在。</li>
-          <li><b>37 是个陷阱。</b>你会在任何地方看到它，包括这一页的行号。</li>
-          <li><b>没有结局。</b>只有你停在哪一格。</li>
-        </ol>
-        <p class="mn-foot">— 第 35 位留下的批注：<i>看到这里就走吧。真的。</i></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 背包 -->
-  <div class="inventory" id="inventory">
-    <div class="inv-title">持有</div>
-    <div class="inv-items" id="inv-items"></div>
-  </div>
-
-  <div class="fade" id="fade"></div>
-  <div class="toast" id="toast"></div>
-  <div id="psy-layer"><div class="psy-veil"></div></div>
 </div>
 
-<script src="js/audio.js"></script>
-<script src="js/music.js"></script>
-<script src="js/fx.js"></script>
-<script src="js/cipher.js"></script>
-<script src="js/data.js"></script>
-<script src="js/memory.js"></script>
-<script src="js/truename.js"></script>
-<script src="js/verify.js"></script>
-<script src="js/book.js"></script>
-<script src="js/endings.js"></script>
-<script src="js/easter.js"></script>
-<script src="js/quests.js"></script>
-<script src="js/devconsole.js"></script>
-<script src="js/folklore.js"></script>
-<script src="js/story.js"></script>
-<script src="js/sides.js"></script>
-<script src="js/dialogue.js"></script>
-<script src="js/scene-mail.js"></script>
-<script src="js/scene-hall.js"></script>
-<script src="js/scene-contract.js"></script>
-<script src="js/scene-counter.js"></script>
-<script src="js/scene-repair.js"></script>
-<script src="js/scene-ch2.js"></script>
-<script src="js/scene-oil.js"></script>
-<script src="js/scene-clock.js"></script>
-<script src="js/scene-scratch.js"></script>
-<script src="js/scene-anomaly.js"></script>
-<script src="js/scene-soul.js"></script>
-<script src="js/scene-stash.js"></script>
-<script src="js/scene-ch4.js"></script>
-<script src="js/scene-ch5.js"></script>
-<script src="js/duty.js"></script>
-<script src="js/scene-win98.js"></script>
-<script src="js/scene-ch0.js"></script>
-<script src="js/scene-verify.js"></script>
-<script src="js/scene-moyun.js"></script>
-<script src="js/scene-final.js"></script>
-<script src="js/space.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/duel.js"></script>
-<script src="js/meta4.js"></script>
-<script src="js/codepersp.js"></script>
-<script src="js/codeeditor.js"></script>
-<script src="js/archive.js"></script>
-<script src="js/ach.js"></script>
-<script src="js/branch.js"></script>
-<script src="js/chapter.js"></script>
-<script src="js/save.js"></script>
-<script src="js/scene-street.js"></script>
-<script src="js/night.js"></script>
-<script src="js/strata.js"></script>
-<script src="js/pause.js"></script>
-<script src="js/hands.js"></script>
-<script src="js/notes.js"></script>
-<script src="js/psy.js"></script>
-<script src="js/case.js"></script>
-<script src="js/roam.js"></script>
-<script src="js/main.js"></script>
+<script src="portal.js"></script>
 </body>
 </html>

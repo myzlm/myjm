@@ -1,0 +1,181 @@
+/* ============================================================
+   藏 卷 · 门户脚本
+   ------------------------------------------------------------
+   地址栏是唯一的开关：?f=xxx
+   不写 = 全部；写了 = 只留那一卷（或那一类）。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var rollsBox = document.getElementById('rolls');
+  var CARDS = [].slice.call(document.querySelectorAll('.roll'));
+  var CHIPS = [].slice.call(document.querySelectorAll('.f'));
+  var voidBox = document.getElementById('void');
+  var crumb = document.getElementById('crumb');
+  var crumbT = document.getElementById('crumb-t');
+
+  /* ---------- 别名 ---------- */
+  var ALIAS = {
+    'all': 'all', '': 'all', '全部': 'all', '*': 'all',
+    'beneath': 'beneath', 'beneath-the-code': 'beneath', 'beneaththecode': 'beneath',
+    'code': 'beneath', 'echo': 'beneath', '代码之下': 'beneath', '记忆殿': 'beneath',
+    'oj': 'oj', 'judge': 'oj', 'the-judge': 'oj', '模拟器': 'oj',
+    'oj运营模拟器': 'oj', '墨韵': 'oj',
+    'scroll': 'scroll', 'the-scroll': 'scroll', '卷轴': 'scroll', '科技卷轴': 'scroll'
+  };
+
+  /* ---------- 读数 ---------- */
+  function rawQuery() {
+    var m = /[?&]f=([^&#]*)/.exec(location.search);
+    if (!m) return '';
+    var v = m[1].replace(/\+/g, ' ');
+    try { return decodeURIComponent(v); } catch (e) { return v; }
+  }
+
+  function visibleFor(q) {
+    q = (q || '').trim();
+    if (!q) return CARDS.slice();
+
+    var low = q.toLowerCase();
+    var id = ALIAS[low] || ALIAS[q];
+    if (id === 'all') return CARDS.slice();
+    if (id) {
+      return CARDS.filter(function (c) { return c.dataset.id === id; });
+    }
+
+    var byAlias = CARDS.filter(function (c) {
+      return (c.dataset.alias || '').toLowerCase().indexOf(low) >= 0;
+    });
+    if (byAlias.length) return byAlias;
+
+    return CARDS.filter(function (c) {
+      return (c.dataset.tags || '').split(/\s+/).indexOf(q) >= 0;
+    });
+  }
+
+  /* ---------- 计数 ---------- */
+  function countFor(f) {
+    if (f === 'all') return CARDS.length;
+    return CARDS.filter(function (c) {
+      return (c.dataset.tags || '').split(/\s+/).indexOf(f) >= 0;
+    }).length;
+  }
+
+  function fillCounts() {
+    CHIPS.forEach(function (b) {
+      var f = b.dataset.f;
+      var slot = b.querySelector('i');
+      if (slot) slot.textContent = countFor(f) || '';
+    });
+  }
+
+  /* ---------- 画 ---------- */
+  var timer = null;
+
+  function apply(q, animate) {
+    var vis = visibleFor(q);
+    var keep = {};
+    vis.forEach(function (c) { keep[c.dataset.id] = 1; });
+    var single = vis.length === 1;
+
+    function commit() {
+      CARDS.forEach(function (c) {
+        var on = !!keep[c.dataset.id];
+        c.classList.toggle('off', !on);
+        c.classList.toggle('solo', on && single);
+      });
+      rollsBox.classList.toggle('multi', vis.length > 1);
+      voidBox.hidden = vis.length > 0;
+
+      var isAll = vis.length === CARDS.length && !(q || '').trim().replace(/^all$/i, '');
+      crumb.hidden = isAll || vis.length === 0;
+      crumbT.textContent = single
+        ? vis[0].querySelector('h2').textContent.replace(/\s+/g, ' ').trim()
+        : (q || '').trim();
+
+      CHIPS.forEach(function (b) {
+        var f = b.dataset.f;
+        var on = (f === 'all' && isAll) || (f !== 'all' && f === q);
+        b.classList.toggle('on', on);
+      });
+
+      document.title = single
+        ? crumbT.textContent + ' · 藏卷'
+        : '藏卷 · Beneath the Code';
+    }
+
+    if (!animate) { commit(); return; }
+
+    clearTimeout(timer);
+    CARDS.forEach(function (c) { c.classList.add('swap'); });
+    timer = setTimeout(function () {
+      commit();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          CARDS.forEach(function (c) { c.classList.remove('swap'); });
+        });
+      });
+    }, 165);
+  }
+
+  /* ---------- 换址 ---------- */
+  function go(q, mode, animate) {
+    q = (q || '').trim();
+    var url = q && q.toLowerCase() !== 'all'
+      ? location.pathname + '?f=' + encodeURIComponent(q)
+      : location.pathname;
+    if (mode === 'push' || mode === 'replace') {
+      try {
+        history[mode === 'push' ? 'pushState' : 'replaceState']({ f: q }, '', url);
+      } catch (e) {
+        if (mode === 'push') location.search = url.split('?')[1] || '';
+      }
+    }
+    apply(q, animate !== false);
+  }
+
+  /* ---------- 交互 ---------- */
+  CHIPS.forEach(function (b) {
+    b.addEventListener('click', function () {
+      go(b.dataset.f === 'all' ? '' : b.dataset.f, 'push', true);
+    });
+  });
+
+  [].slice.call(document.querySelectorAll('.expand')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.roll');
+      go(card.dataset.id, 'push', true);
+      setTimeout(function () {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 200);
+    });
+  });
+
+  crumb.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      e.preventDefault();
+      go('', 'replace', true);
+    }
+  });
+
+  window.addEventListener('popstate', function () { apply(rawQuery(), true); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !crumb.hidden) go('', 'replace', true);
+  });
+
+  /* 悬停时纸上那一点洇开的墨 */
+  CARDS.forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  });
+
+  /* ---------- 起 ---------- */
+  fillCounts();
+  apply(rawQuery(), false);
+
+  requestAnimationFrame(function () { rollsBox.classList.add('in'); });
+})();
