@@ -13,6 +13,10 @@
   var voidBox = document.getElementById('void');
   var crumb = document.getElementById('crumb');
   var crumbT = document.getElementById('crumb-t');
+  var door = document.getElementById('door');
+  var doorU = document.getElementById('door-u');
+  var doorGo = document.getElementById('door-go');
+  var doorX = document.getElementById('door-x');
 
   /* ---------- 别名 ---------- */
   var ALIAS = {
@@ -99,6 +103,19 @@
         b.classList.toggle('on', on);
       });
 
+      /* 展卷之后，门常留在底下：地址写出来，点得到 */
+      var one = single ? vis[0] : null;
+      var goLink = one ? one.querySelector('.enter') : null;
+      door.hidden = !(one && goLink);
+      document.body.classList.toggle('is-solo', !!(one && goLink));
+      if (one && goLink) {
+        var href = goLink.getAttribute('href');
+        doorU.textContent = href;
+        doorU.setAttribute('href', href);
+        doorGo.setAttribute('href', href);
+        doorGo.setAttribute('aria-label', '入卷：' + crumbT.textContent);
+      }
+
       document.title = single
         ? crumbT.textContent + ' · 藏卷'
         : '藏卷 · Beneath the Code';
@@ -157,6 +174,8 @@
       go('', 'replace', true);
     }
   });
+
+  doorX.addEventListener('click', function () { go('', 'replace', true); });
 
   window.addEventListener('popstate', function () { apply(rawQuery(), true); });
 
