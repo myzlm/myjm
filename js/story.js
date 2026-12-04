@@ -301,7 +301,11 @@
         const hub = (global.Sides && global.Sides.hubEntry) ? global.Sides.hubEntry() : null;
         const side = hub ? [hub] : [];
 
-        return head.concat(ghosts, br, mine, base, side, press, [
+        /* ---- 回声：不是剧情，是你刚才那个动作的回声 ----
+           这几条只在某一种人面前出现，别人看不见。 */
+        const echo = (global.Psy && global.Psy.menuChoices) ? global.Psy.menuChoices() : [];
+
+        return head.concat(ghosts, br, mine, echo, base, side, press, [
           { text: '我现在该做什么？', to: 'hint' },
           { text: '没什么了。', to: null },
         ]);

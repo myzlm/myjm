@@ -126,6 +126,7 @@
         '<button class="ar-t on" data-t="name">真名</button>' +
         '<button class="ar-t" data-t="quests">未竟</button>' +
         '<button class="ar-t" data-t="sides">旁支</button>' +
+        '<button class="ar-t" data-t="psy">侧写</button>' +
         '<button class="ar-t" data-t="ach">成就</button>' +
         '<button class="ar-t" data-t="eggs">彩蛋</button>' +
         '<button class="ar-t" data-t="space">里间</button>' +
@@ -391,6 +392,9 @@
           : '<div class="ar-empty">还没有接手过谁的事。</div>';
       } else if (this.tab === 'sides') {
         body.innerHTML = this.sidesHTML();
+      } else if (this.tab === 'psy') {
+        body.innerHTML = global.Psy ? global.Psy.report()
+          : '<div class="ar-empty">还没有人看。</div>';
       } else if (this.tab === 'ach') {
         body.innerHTML = this.achHTML();
       } else if (this.tab === 'eggs') {

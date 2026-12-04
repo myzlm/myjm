@@ -113,7 +113,7 @@
         if (ch !== '，' && ch !== '。' && i % 3 === 0) {
           global.Snd.tone(1500, 0.014, { type: 'square', gain: 0.008 });
         }
-      }, 26);
+      }, (global.Psy ? global.Psy.typeDelay() : 26));
     },
 
     finishTyping() {

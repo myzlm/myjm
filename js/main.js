@@ -216,6 +216,26 @@
       log.push('branch combos=' + n);
     });
 
+    /* 观察者：数据、口子、回声，还有那一页 */
+    run('Psy', () => {
+      const P = global.Psy;
+      if (!P) throw new Error('no Psy');
+      const p = State.sys && State.sys.psy;
+      if (!p || !p.v || typeof p.v.pause !== 'number') throw new Error('no state');
+      const d = P.typeDelay();
+      if (!(d >= 18 && d <= 36)) throw new Error('delay=' + d);
+      if (!Array.isArray(P.menuChoices())) throw new Error('menu');
+      ['psy_sit', 'psy_repeat', 'psy_away', 'psy_stare'].forEach((k) => {
+        if (!global.DLG[k]) throw new Error('node ' + k);
+      });
+      P.stare(1000);
+      const h = P.report();
+      if (typeof h !== 'string' || h.length < 400) throw new Error('report len');
+      if (h.indexOf('观 察 记 录') < 0) throw new Error('report head');
+      if (h.indexOf('psy-sec') < 0) throw new Error('report sec');
+      log.push('psy=' + h.length);
+    });
+
     /* ---- 旁支：十三条，条条要有节点，节点条条要能回到菜单 ---- */
     run('Sides', () => {
       const Sd = global.Sides;
@@ -1023,6 +1043,8 @@
     if (global.Archive) Archive.boot();
     if (global.Roam) Roam.boot();
     if (global.Save) Save.boot();
+    // 观察者：等存档读完再起手，否则它记的那几笔会盖掉上一局的
+    if (global.Psy) global.Psy.boot();
     if (global.Notes) global.Notes.boot();
     if (global.Pause) global.Pause.init();
     if (global.Night) global.Night.init();

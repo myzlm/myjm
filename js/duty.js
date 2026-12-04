@@ -489,6 +489,43 @@
   ];
 
   /* ============================================================
+     微动作
+     ------------------------------------------------------------
+     他们不会说的，手会说。
+     你在问话那一步待得越久，看见的越多 —— 不是提示，是他们漏出来的。
+     ============================================================ */
+  const TELL = {
+    zhao: [
+      '（他把右手往袖子里收了收，又放回桌上。）',
+      '（你看他的手，他也在看你在看哪儿。）',
+    ],
+    liu: [
+      '（她一直没坐下。膝盖微微弯着，像随时要站起来。）',
+      '（说到「透析」两个字，她的手指在包带上敲了两下。四下。又两下。）',
+    ],
+    girl: [
+      '（她把校服袖口拉下来盖住手背，又拉了一次。已经盖住了。）',
+      '（你说「你家」的时候，她先看了一眼门。）',
+    ],
+    zhou: [
+      '（他把教案摆得很正，正到和桌沿平行。）',
+      '（他每说一次「我算过」，都要停半秒。像在等自己承认。）',
+    ],
+    chen: [
+      '（他站着的时候，右腿一直没放松。重心全压在左边。）',
+      '（他说「四块二」的时候没有停顿。这个数他一天要说很多遍。）',
+    ],
+    woman: [
+      '（襁褓抱得很紧，紧到布都皱了。她没觉得。）',
+      '（你说话的时候，她一直在点头。点得比你说得快半拍。）',
+    ],
+    self: [
+      '（他坐下来的姿势，和你一模一样。）',
+      '（你动一下，他过一会儿也动一下。总慢半拍。）',
+    ],
+  };
+
+  /* ============================================================
      运行
      ============================================================ */
   const Duty = {
@@ -587,6 +624,7 @@
 
     /* ---------- 下一位 ---------- */
     async next() {
+      this.stopWatch();
       this.i++;
       if (this.i >= GUESTS.length) { this.close(); return; }
       const g = GUESTS[this.i];
@@ -630,9 +668,45 @@
         say.appendChild(p);
       });
 
+      /* 他不说话的时候，手还在动。
+         你只要坐着不走，总会看见一点。 */
+      this.startWatch(g);
+
       await wait(lines.length * 340 + 500);
       if (this.cur !== g) return;
       this.askPhase();
+    },
+
+    /* ---------- 他坐着不动的那几秒 ----------
+       人以为自己在看别人。其实看久了，是别人在让你看见。 */
+    startWatch(g) {
+      this.stopWatch();
+      const tells = (g && (g.tell || (typeof TELL !== 'undefined' ? TELL[g.id] : null))) || [];
+      if (!tells.length) return;
+      const t0 = Date.now();
+      let step = 0;
+      this._watch = setInterval(() => {
+        if (this.cur !== g || (this.stage !== 'say' && this.stage !== 'ask')) {
+          this.stopWatch(); return;
+        }
+        const dt = Date.now() - t0;
+        while (step < tells.length && dt > 7200 + step * 7000) {
+          const say = $('#dt-say');
+          if (!say) { this.stopWatch(); return; }
+          const p = document.createElement('p');
+          p.className = 'dt-l dt-watch';
+          p.textContent = tells[step];
+          say.appendChild(p);
+          say.scrollTop = say.scrollHeight;
+          if (global.Psy) global.Psy.stare(7000, g.id);
+          step++;
+        }
+        if (step >= tells.length) this.stopWatch();
+      }, 800);
+    },
+
+    stopWatch() {
+      if (this._watch) { clearInterval(this._watch); this._watch = null; }
     },
 
     /* ---------- 问话 ---------- */
@@ -698,6 +772,7 @@
     /* ---------- 掀开他的手（偷看） ---------- */
     async peek() {
       if (this.stage !== 'ask') return;
+      this.stopWatch();
       const g = this.cur;
       this.stage = 'peek';
       const acts = $('#dt-acts');
@@ -787,6 +862,7 @@
 
     async write(kind) {
       if (this.stage !== 'write') return;
+      this.stopWatch();
       const g = this.cur;
       const L = LEDGER[kind] || { cost: 0, gain: 1 };
       if (this.oil < L.cost) return;
@@ -1050,6 +1126,7 @@
 
     /* ---------- 打烊 ---------- */
     async close() {
+      this.stopWatch();
       this.stage = 'done';
       State.ch6 = 3;
       /* 从明细重算一遍：中途续接、外部注入都不会算错 */
@@ -1120,6 +1197,9 @@
         '</div>' +
         '<div class="dt-sum-moral">' + judge + '</div>' +
         '<div class="dt-sum-tail">' +
+        (global.Psy && global.Psy.dutyLine
+          ? '<span class="dt-sum-psy">' + global.Psy.dutyLine({ peek: this.peekCount, picks: this.picks }) + '</span><br>'
+          : '') +
         (this.peekCount
           ? '你翻过 ' + this.peekCount + ' 次他们的东西。' +
             (this.peekCount >= 4 ? '你比他们自己更清楚他们的事。' : '') + '<br>'
