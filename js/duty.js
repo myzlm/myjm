@@ -613,10 +613,15 @@
       }
       const acts = $('#dt-acts');
       acts.innerHTML = '<button class="dt-btn dt-btn-go" data-go="1">' +
-        (n > 0 ? '坐 回 去' : '坐 下') + '</button>';
+        (n > 0 ? '坐 回 去' : '坐 下') + '</button>' +
+        '<button class="dt-btn dt-btn-old" data-old="1">（纸底下还压着一本旧册子。）</button>';
       acts.querySelector('[data-go]').onclick = () => {
         Snd.click();
         this.next();
+      };
+      acts.querySelector('[data-old]').onclick = () => {
+        Snd.click();
+        if (global.Case) global.Case.start({ from: 'duty' });
       };
       $('#dt-wrap').dataset.stage = 'note';
       this.ledgerView();

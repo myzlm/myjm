@@ -24,6 +24,7 @@
     root: 'deep', anomaly: 'hollow', duty: 'duty',
     moyun: 'moyun',
     space: 'paper',
+    case: 'night',
     end: 'final', final: 'final',
   };
   const TENSION_OF = {
@@ -46,7 +47,7 @@
       if (name === 'counter' || name === 'lock') inv.classList.add('on');
       else inv.classList.remove('on');
       // 侧边坞只在这间屋子里出现（序章、下载页、终章、卷轴里都不该有）
-      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify'];
+      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case'];
       document.body.classList.toggle('in-game', outside.indexOf(name) < 0);
 
       // 配乐：同一首不重起，换首就交叉淡变
@@ -764,8 +765,74 @@
       if (L.truth.cost - L.theirs.cost !== 2) throw new Error('改判油差算错');
       log.push('duty=7 oil=' + OIL + ' full=' + full);
     });
-    run('Space', () => {
-      if (!global.Space) throw new Error('no Space');
+
+    /* ---- 勘验：五听得成，判词判得出，档案册记得住 ---- */
+    run('Case', () => {
+      const C = global.Case;
+      if (!C || !C._data) throw new Error('no Case');
+      const D = C._data;
+      if (D.GE.length !== 5) throw new Error('ge=' + D.GE.length);
+      if (D.PEOPLE.length !== 3) throw new Error('people=' + D.PEOPLE.length);
+      if (D.FA.length !== 5) throw new Error('fa=' + D.FA.length);
+      D.GE.forEach((g) => { if (!g.t || !g.n) throw new Error('格目不全 ' + g.id); });
+      D.PEOPLE.forEach((p) => {
+        D.FA.forEach((f) => {
+          const l = p.hear[f.id];
+          if (!l || !l.length) throw new Error('缺听 ' + p.id + '/' + f.id);
+        });
+        if (!p.song || p.song.length < 3) throw new Error('缺供 ' + p.id);
+        if (!p.name || !p.meta) throw new Error('缺名 ' + p.id);
+      });
+      ['snow', 'half', 'sun', 'shen', 'hold'].forEach((k) => {
+        const v = D.VERDICT[k];
+        if (!v || !v.body || !v.body.length) throw new Error('判词缺 ' + k);
+        if (!v.after || v.after.length < 3) throw new Error('后事不齐 ' + k);
+      });
+      /* 这个局的道理：五听指向孙七，尸格指向别处 —— 两边必须分得开 */
+      const sun = D.PEOPLE[0], wang = D.PEOPLE[1];
+      if (!/耳根先红|先红/.test(sun.hear.se.join(''))) throw new Error('孙七的色听不该是「直」');
+      if (!/擦/.test(wang.hear.er.join(''))) throw new Error('王阿大的耳听漏了那只手');
+
+      const bak = (global.State.sys || {}).ancient;
+      global.State.sys = global.State.sys || {};
+      global.State.sys.ancient = {};
+
+      C.start({ from: 'debug' });
+      if (document.querySelectorAll('#cs-ge .cs-ge').length !== 5) throw new Error('格目没渲染');
+      if (document.querySelectorAll('#cs-people .cs-p').length !== 3) throw new Error('供没渲染');
+
+      C.listen('sunqi', 'ci');
+      if (C.candle !== D.CANDLE - 1) throw new Error('烛没烧');
+      C.listen('sunqi', 'ci');
+      if (C.candle !== D.CANDLE - 1) throw new Error('同层重复烧烛');
+      C.takeGe('neck');
+      if (C.pick !== 'neck') throw new Error('指据失败');
+      C.land('wang');
+      if (C.verdict !== 'snow') throw new Error('判词算错：' + C.verdict);
+      if (!document.querySelector('#cs-ver.on .cs-res')) throw new Error('结果页没出');
+      if (C.archiveHTML().indexOf('雪 冤') < 0) throw new Error('档案册没记');
+      if (C.archiveHTML().indexOf('孫') < 0) throw new Error('档案册没抄判词');
+
+      /* 指错据（用官府的伤）就不该算雪冤 */
+      C.verdict = null; C.stage = 'read'; C.pick = 'wound';
+      C.land('wang');
+      if (C.verdict !== 'half') throw new Error('错据没降级：' + C.verdict);
+      /* 一次不听，也得能判 */
+      C.verdict = null; C.stage = 'read'; C.pick = 'water';
+      C.order = []; C.heard = {}; C.candle = D.CANDLE;
+      C.land('wang');
+      if (C.verdict !== 'snow') throw new Error('不听就不给判：' + C.verdict);
+
+      global.State.sys.ancient = bak;
+      C.stage = 'read'; C.verdict = null; C.pick = null;
+      C.candle = D.CANDLE; C.heard = {}; C.order = [];
+      const sc = document.getElementById('screen-case');
+      if (sc) sc.classList.remove('active');
+      document.body.classList.remove('case-open', 'paper-view');
+      log.push('ge=5 people=3 听=15 判=5');
+    });
+
+    run('Space', () => {      if (!global.Space) throw new Error('no Space');
       App.show('space');
       Space.init();
       Space.build();
@@ -1214,8 +1281,7 @@
             setTimeout(() => global.CodeEd.show(), 300);
             break;
           // 调试：从店内点侧边坞「卷」，验证 Moyun.show 的来处记忆
-          case 'dock':
-            App.show('counter');
+          case 'dock':            App.show('counter');
             State.ch2 = 1;
             Counter.init();
             setTimeout(() => {
@@ -1225,6 +1291,7 @@
             break;
 
           /* ---- 新关卡 / 自由走动 ---- */
+          case 'case': global.Case.start({ from: 'debug' }); break;
           case 'oil': App.show('oil'); State.ch2 = 1; global.Oil.start(); break;
           case 'clock': App.show('clock'); State.ch2 = 1; global.ClockG.start(); break;
           case 'scratch': App.show('scratch'); State.ch2 = 1; global.Scratch.start(); break;

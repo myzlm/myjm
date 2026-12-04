@@ -134,6 +134,7 @@
         '<button class="ar-t" data-t="ends">结局</button>' +
         '<button class="ar-t" data-t="cards">票根</button>' +
         '<button class="ar-t" data-t="duty">当班</button>' +
+        '<button class="ar-t" data-t="case">勘验</button>' +
         '<button class="ar-t" data-t="perm">权限</button>' +
         '</div>' +
         '<div class="ar-body" id="ar-body"></div>' +
@@ -411,6 +412,9 @@
         body.innerHTML = this.cardsHTML();
       } else if (this.tab === 'duty') {
         body.innerHTML = this.dutyHTML();
+      } else if (this.tab === 'case') {
+        body.innerHTML = global.Case ? global.Case.archiveHTML()
+          : '<div class="ar-empty">还没有人翻过那本册子。</div>';
       } else {
         const lv = global.Persp ? global.Persp.level() : 0;
         const rows = [
