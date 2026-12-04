@@ -114,6 +114,57 @@
     });
   }
 
+  /* ---------- 三件小东西：木、弦、闷鼓 ----------
+     界面上的每一声都从这三样里挑，不再用方波。 */
+  function woodTick(freq, dur, gain) {
+    if (!A.ctx) return;
+    const t = now();
+    [[freq, 1, dur], [freq * 1.62, 0.5, dur * 0.7]].forEach((p) => {
+      const o = A.ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = p[0] * (1 + (Math.random() - 0.5) * 0.01);
+      const g = A.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gain * p[1], t + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+      o.connect(g); g.connect(A.sfxGain);
+      o.start(t); o.stop(t + p[2] + 0.01);
+    });
+    noise(0.02, { type: 'highpass', freq: 3600, gain: gain * 0.5 });
+  }
+
+  function pluckSfx(freq, dur, gain) {
+    if (!A.ctx) return;
+    const t = now();
+    [[1, 1, 'triangle'], [2.01, 0.28, 'sine'], [3.02, 0.1, 'sine']].forEach((p) => {
+      const o = A.ctx.createOscillator();
+      o.type = p[2];
+      o.frequency.setValueAtTime(freq * p[0] * 0.955, t);
+      o.frequency.exponentialRampToValueAtTime(freq * p[0], t + 0.03);
+      const g = A.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gain * p[1], t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(A.sfxGain);
+      o.start(t); o.stop(t + dur + 0.02);
+    });
+  }
+
+  function thud(freq, gain, delay) {
+    if (!A.ctx) return;
+    const t = now() + (delay || 0);
+    const o = A.ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq * 1.6, t);
+    o.frequency.exponentialRampToValueAtTime(freq, t + 0.16);
+    const g = A.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(gain, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+    o.connect(g); g.connect(A.sfxGain);
+    o.start(t); o.stop(t + 0.28);
+  }
+
   /* ---------- 常用音效 ---------- */
   const S = {
     init,
@@ -130,23 +181,23 @@
       A.musicGain.gain.setTargetAtTime(v, now(), 0.03);
     },
 
-    click() { tone(880, 0.05, { type: 'square', gain: 0.05 }); },
-    hover() { tone(1320, 0.03, { type: 'sine', gain: 0.025 }); },
+    click() { woodTick(1180, 0.045, 0.045); },
+    hover() { woodTick(1760, 0.022, 0.014); },
     key() {
       noise(0.045, { freq: 2600 + Math.random() * 900, q: 2.4, gain: 0.07 });
       tone(160 + Math.random() * 40, 0.05, { type: 'square', gain: 0.03 });
     },
     deny() {
-      tone(180, 0.14, { type: 'square', gain: 0.1 });
-      tone(140, 0.22, { type: 'square', gain: 0.08, delay: 0.09 });
+      thud(82, 0.12);
+      thud(66, 0.09, 0.1);
     },
     ok() {
-      tone(660, 0.1, { type: 'triangle', gain: 0.08 });
-      tone(990, 0.18, { type: 'triangle', gain: 0.07, delay: 0.07 });
+      pluckSfx(660, 0.5, 0.07);
+      pluckSfx(880, 0.5, 0.05);
     },
     window() {
-      tone(720, 0.1, { type: 'sine', gain: 0.07 });
-      tone(1080, 0.16, { type: 'sine', gain: 0.05, delay: 0.06 });
+      pluckSfx(740, 0.45, 0.055);
+      pluckSfx(1110, 0.55, 0.035);
     },
     /* 票根上盖章：木头磕在纸上，一下，余震 */
     stamp() {

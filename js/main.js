@@ -865,6 +865,11 @@
         if (!d.mel || d.mel.length < 4) bad.push(id + ':nomel');
         if (!(d.room >= 0 && d.room <= 1)) bad.push(id + ':room');
         if (!d.motif || d.motif.length !== 3) bad.push(id + ':motif');
+        // 每首都要指名三件真实存在的乐器，拨、主、垫
+        ['ply', 'v', 'padv'].forEach((k) => {
+          if (!d[k] || !global.Music.voices[d[k]]) bad.push(id + ':' + k + '=' + d[k]);
+        });
+        if (!(d.gliss >= 0 && d.gliss <= 1)) bad.push(id + ':gliss');
       });
       if (bad.length) throw new Error(bad.slice(0, 3).join(','));
       log.push('music=' + ids.length);
