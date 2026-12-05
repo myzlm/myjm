@@ -457,6 +457,19 @@ body.is-solo { padding-bottom: 76px; }
   to   { opacity: 1; transform: none; }
 }
 
+.coverfig {
+  margin: 34px 0 0;
+  display: flex;
+  justify-content: center;
+}
+.coverfig img {
+  display: block;
+  width: min(260px, 62vw);
+  height: auto;
+  border: 1px solid var(--hair);
+  border-radius: 1px;
+}
+
 .m-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
