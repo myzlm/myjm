@@ -28,6 +28,8 @@
     'alive': 'alive', 'beingalive': 'alive', 'being-alive': 'alive',
     '活着': 'alive', '鞋盒': 'alive', '八个人': 'alive',
     '你的电脑': 'alive', '还在': 'alive', '03:47': 'alive', '存档': 'alive',
+    '药盒': 'alive', '存折': 'alive', '老人机': 'alive', '语音': 'alive',
+    '奶奶': 'alive', '外婆': 'alive', '吃了没有': 'alive', '周三那格空着': 'alive',
     'scroll': 'scroll', 'the-scroll': 'scroll', '卷轴': 'scroll', '科技卷轴': 'scroll'
   };
 
