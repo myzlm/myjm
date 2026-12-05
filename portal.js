@@ -33,6 +33,8 @@
     '爷爷': 'alive', '外公': 'alive', '爸爸': 'alive', '电池涨价了': 'alive',
     '照片上不是他': 'alive', '今天天气不错': 'alive',
     '出院登记': 'alive', '那封信': 'alive', '门外': 'alive', '遗物': 'alive',
+    '小票': 'alive', '冰箱': 'alive', '纸箱': 'alive', '取件': 'alive',
+    '归档': 'alive', '复诊': 'alive', '索引': 'alive', '念白': 'alive', '鞋柜': 'alive',
     'scroll': 'scroll', 'the-scroll': 'scroll', '卷轴': 'scroll', '科技卷轴': 'scroll'
   };
 
