@@ -1,5 +1,6 @@
 # 截图与本地调试产物，不入库
 .shots/
+.edgeprofile/
 *.log
 .DS_Store
 Thumbs.db
