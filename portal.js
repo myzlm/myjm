@@ -25,6 +25,8 @@
     'code': 'beneath', 'echo': 'beneath', '代码之下': 'beneath', '记忆殿': 'beneath',
     'oj': 'oj', 'judge': 'oj', 'the-judge': 'oj', '模拟器': 'oj',
     'oj运营模拟器': 'oj', '墨韵': 'oj',
+    'alive': 'alive', 'beingalive': 'alive', 'being-alive': 'alive',
+    '活着': 'alive', '鞋盒': 'alive', '八个人': 'alive',
     'scroll': 'scroll', 'the-scroll': 'scroll', '卷轴': 'scroll', '科技卷轴': 'scroll'
   };
 
@@ -180,7 +182,14 @@
   window.addEventListener('popstate', function () { apply(rawQuery(), true); });
 
   document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape' && !crumb.hidden) go('', 'replace', true);
+    /* 数字键直接入卷：按门牌顺序现取，加卷不用改这里 */
+    if (/^[1-9]$/.test(e.key)) {
+      var card = CARDS[Number(e.key) - 1];
+      var link = card && card.querySelector('.enter');
+      if (link) location.href = link.getAttribute('href');
+    }
   });
 
   /* 悬停时纸上那一点洇开的墨 */
