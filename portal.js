@@ -30,6 +30,9 @@
     '你的电脑': 'alive', '还在': 'alive', '03:47': 'alive', '存档': 'alive',
     '药盒': 'alive', '存折': 'alive', '老人机': 'alive', '语音': 'alive',
     '奶奶': 'alive', '外婆': 'alive', '吃了没有': 'alive', '周三那格空着': 'alive',
+    '爷爷': 'alive', '外公': 'alive', '爸爸': 'alive', '电池涨价了': 'alive',
+    '照片上不是他': 'alive', '今天天气不错': 'alive',
+    '出院登记': 'alive', '那封信': 'alive', '门外': 'alive', '遗物': 'alive',
     'scroll': 'scroll', 'the-scroll': 'scroll', '卷轴': 'scroll', '科技卷轴': 'scroll'
   };
 
