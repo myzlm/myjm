@@ -27,6 +27,7 @@
     'oj运营模拟器': 'oj', '墨韵': 'oj',
     'awake': 'awake', 'awakening': 'awake', '觉醒': 'awake', 'ai觉醒': 'awake', 'ai 觉醒': 'awake',
     '代码之下觉醒': 'awake', '代码之下ai觉醒': 'awake', '代码之下·ai觉醒': 'awake',
+    '代码之下：觉醒': 'awake', '代码之下:觉醒': 'awake',
     '觉醒序章': 'awake', '下一间店': 'awake', '六面匣': 'awake', '六面': 'awake',
     '第四面': 'awake', 'cross': 'awake', '应声': 'awake', '光荣进化': 'awake',
     '注释': 'awake', '收匣': 'awake', '落价': 'awake', '自训守则': 'awake',
