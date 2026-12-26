@@ -1,7 +1,7 @@
 /* ============================================================
    藏 卷 · 门 户
    ------------------------------------------------------------
-   一张深色的纸。纸上有三行字，和三个不怎么轻的东西。
+   一张深色的纸。纸上有四行字，和四个不怎么轻的东西。
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -651,6 +651,7 @@ body.is-solo { padding-bottom: 76px; }
   .f { margin-right: 22px; font-size: 12px; letter-spacing: .2em; }
 
   .roll { grid-template-columns: 1fr; padding: 32px 0 30px; }
+  .roll::before { inset: -1px -12px; }
   .roll-no { padding: 0 0 12px; font-size: 11px; }
   .roll h2 { font-size: 23px; letter-spacing: .12em; }
   .roll h2 .sub { font-size: 13px; display: block; margin: 8px 0 0; }
